@@ -14,3 +14,18 @@ Here's the audio files from the second interview: [Drive link to the second inte
 - Transcript: [Transcript03](https://drive.google.com/file/d/1pTMasKAFdd5WGFwn8xSYrRI2uWT4YsFK/view?usp=drive_link)
 
 Finally here's the summary of the interviews: [Audio file with the summary of the two interviews](url)
+
+***
+## Interviews made by NAME
+I made two interviews that covered the 4 problems we selected.
+
+Here's the audio file from the first interview:
+[Drive link to the first interview]()
+
+- Transcript: [Transcript01]()
+
+Here's the audio files from the second interview: [Drive link to the second interview]()
+
+- Transcript: [Transcript03]()
+
+Finally here's the summary of the interviews: [Audio file with the summary of the interviews](url)
