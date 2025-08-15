@@ -7,4 +7,4 @@ I made two interviews that covered the 4 problems we selected.
 Here is the audio file from the first interview:
 [Drive link to the first interview](https://drive.google.com/file/d/1CkUqjBUwgT1a71qgxXu1beBRir6VY59b/view?usp=drive_link)
 
-This subpage has the transcript of the interview: [Go to Interview 01 page](Interview Audios/Interview01)
+This subpage has the transcript of the interview: [Click here](https://github.com/Group-41-Section-4/Sprint_1/wiki/Interview01#interview)
