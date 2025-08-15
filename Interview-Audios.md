@@ -1,27 +1,14 @@
-# Audios of each interview
+# **Audios of each interview**
 Here you will find each interview with the respective summary and transcript.
 
-## Interviews made by Santiago Celis
-I made two interviews that covered the 4 problems we selected.
+## _AUDIOS _
 
-Here's the audio file of the first interview:
-[Drive link to the first interview](https://drive.google.com/file/d/1CkUqjBUwgT1a71qgxXu1beBRir6VY59b/view?usp=drive_link)
+In this link you will find the folder that contains the interviews: [interview audios](https://drive.google.com/drive/folders/14teg1LDU3OJpsvyDVgu-dAziplPwqw5Y?usp=sharing)
 
-- Transcript: [Transcript01](https://drive.google.com/file/d/1VdGIepJoxwPN0miHEcRQ-sVLrP1PvTsO/view?usp=drive_link)
+## _TRANSCRIPTS_
 
-Here's the audio files of the second interview: [Drive link to the second interview](https://drive.google.com/file/d/1uBfv-ADQBJRVNXmByaKE1KuKjPseZ6NQ/view?usp=drive_link)
+Here are the respective transcripts of each interview: [trancripts](https://drive.google.com/drive/folders/171KZ4kzdXZB17NO9W4jnaiN2LqTZjCuZ?usp=sharing)
 
-- Transcript: [Transcript03](https://drive.google.com/file/d/1pTMasKAFdd5WGFwn8xSYrRI2uWT4YsFK/view?usp=drive_link)
+## _SUMMARIES_
 
-Finally here's the summary of the interviews: [Audio file with the summary of the two interviews](url)
-
-***
-## Interviews made by NAME
-Text
-
-Here's the audio file of the interview:
-[Drive link to the first interview]()
-
-- Transcript: [Transcript0X]()
-
-Finally here's the summary of the interviews: [Audio file with the summary of the interviews](url)
+Finally, here you'll find the summaries that show the most relevant aspects of each interview: [summaries](url)
