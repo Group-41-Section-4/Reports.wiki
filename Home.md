@@ -1,4 +1,4 @@
-# Problemas elegidos
+# Selected problems
 * Umbrella go
 <img width="253" height="602" alt="image" src="https://github.com/user-attachments/assets/556cefe1-c81c-4be9-b292-e5815342b03b" />
 
