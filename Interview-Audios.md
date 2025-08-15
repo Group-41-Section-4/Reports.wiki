@@ -1,7 +1,7 @@
 # Audios of each interview
 Here you will find each interview with the respective summary and transcript.
 
-## Interviews performed by Santiago Celis
+## Interviews made by Santiago Celis
 I made two interviews that covered the 4 problems we selected.
 
 Here's the audio file from the first interview:
