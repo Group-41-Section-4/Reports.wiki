@@ -143,55 +143,50 @@
 - **How:** In those cases, she simply talks to the nearest person, and she feels this has not affected the quality of the work.  
 - **Why:** She thinks a tool to connect students could speed up the process, especially for people who do not want to interact directly at first.
 
+---
 
-***
+## **Interview 7**
 
+### 1. NFC App Instead of ID Card
+- **What:** She has forgotten her card in important situations, such as partial exams or when trying to access external benefits.  
+- **How:** These situations caused delays and inconvenience. She believes tapping a phone with NFC would be faster than QR codes.  
+- **Why:** She thinks it would make the process smoother and more reliable, since students always carry their phones, reducing the risk of being locked out of important activities.  
 
-### ***Interview 7***
+### 2. Adult Life Advice App
+- **What:** She has struggled with official procedures such as the “solidarity pico y placa,” obtaining the military card, and understanding taxes.  
+- **How:** While some information is online, it is often scattered, unclear, or full of technical terms. Sometimes she had to call or go in person because the websites were not helpful.  
+- **Why:** She believes consolidating this information into a single app would save time, reduce confusion, and prevent mistakes with serious consequences.  
 
-*1. Cellphone Instead of Institutional ID Card*
+### 3. Umbrella Rental App (UmbrellaGo)
+- **What:** Not having an umbrella has affected her when walking between classes, waiting for public transport, or heading to the parking lot.  
+- **How:** Sometimes she forgets the umbrella at home because it was drying from the previous day.  
+- **Why:** She believes having easy access to umbrellas or weather reminders would prevent delays, help her stay dry, and improve comfort during rainy days.  
 
-* *What:* The student suggested replacing the institutional card with an NFC-based app.
-* *How:* She explained that on several occasions she forgot her card, such as when going to a partial exam or when trying to access an external benefit, which caused delays and inconvenience. She believes tapping a phone with NFC would be faster than using QR codes.
-* *Why:* She thinks it would make the process smoother and more reliable, since students always carry their phones, reducing the risk of being locked out of important activities.
-
-*2. App for Adult Life Information*
-
-* *What:* The student mentioned struggling with official procedures such as the “solidarity pico y placa,” obtaining the military card, and understanding taxes.
-* *How:* She explained that while some information can be found online, it is often scattered, unclear, or filled with technical terms. In some cases, she even had to call institutions or go in person because the websites were not helpful.
-* *Why:* She believes consolidating all this information into a single, clear app would save time, reduce confusion, and prevent mistakes with serious consequences.
-
-*3. Umbrella Rental App (UmbrellaGo)*
-
-* *What:* The student expressed interest in an umbrella rental service on campus.
-* *How:* She explained that not having an umbrella has affected her in different contexts: walking between classes, waiting for public transport, or heading to the parking lot. Sometimes she forgets the umbrella at home because it was drying from the previous day.
-* *Why:* She believes having easy access to umbrellas or weather reminders would prevent delays, help her stay dry, and improve comfort during rainy days.
-
-*4. Buddy App*
-
-* *What:* The student described difficulties when joining group projects in classes with people she doesn’t know.
-* *How:* She usually ends up talking to whoever is nearby, but this can make her anxious because she doesn’t know their working style, which sometimes affects the group’s performance.
-* *Why:* She thinks an app to connect students with similar interests and study goals would make it easier to find compatible teammates and create a more comfortable group work environment.
+### 4. Buddy App
+- **What:** She described difficulties when joining group projects in classes with people she doesn’t know.  
+- **How:** She usually talks to whoever is nearby, but this makes her anxious because she doesn’t know their working style, which sometimes affects performance.  
+- **Why:** She thinks an app to connect students with similar interests and study goals would make it easier to find compatible teammates and create a more comfortable environment.  
 
 ---
-### **Interview 8**
 
-*1. Cellphone Instead of Institutional ID Card*
-* *What:* The student suggested using a cellphone instead of the institutional ID card.
-* *How:* He explained that people always carry their phones, but the current app is slow, depends on battery, and isn’t reliable if the phone is stolen.
-* *Why:* He believes separating phone and ID options is important for security and convenience, making the entry process smoother.
+## **Interview 8**
 
-*2. Centralized App for Adult Life Information*
-* *What:* The student highlighted difficulties understanding procedures like health insurance, pensions, and government paperwork.
-* *How:* He described information as scattered, unclear, and often outdated across different sources.
-* *Why:* He thinks having a centralized app would make it easier to compare, verify, and access information in one place.
+### 1. NFC App Instead of ID Card
+- **What:** He suggested using a cellphone instead of the institutional ID card.  
+- **How:** He explained that people always carry their phones, but the current app is slow, depends on battery, and isn’t reliable if the phone is stolen.  
+- **Why:** He believes separating phone and ID options is important for security and convenience, making the entry process smoother.  
 
-*3. Umbrella Rental or Sharing Service*
-* *What:* The student expressed interest in having a practical solution for umbrellas on campus.
-* *How:* He usually doesn’t carry one because it’s bulky, hard to store, and easy to forget—leading to him getting wet during the day.
-* *Why:* Renting or borrowing an umbrella would reduce the burden of carrying one and improve comfort on rainy days.
+### 2. Adult Life Advice App
+- **What:** He highlighted difficulties understanding procedures like health insurance, pensions, and government paperwork.  
+- **How:** He described information as scattered, unclear, and often outdated across different sources.  
+- **Why:** He thinks having a centralized app would make it easier to compare, verify, and access information in one place.  
 
-*4. App for Finding Study Partners*
-* *What:* The student considered an app for connecting with study partners in class.
-* *How:* He currently relies on emails or asking in person, which often leads to mixed results and uncertainty.
-* *Why:* He believes a dedicated app would make it easier and more efficient to find reliable classmates for group projects.
+### 3. Umbrella Rental App
+- **What:** He expressed interest in having a practical solution for umbrellas on campus.  
+- **How:** He usually doesn’t carry one because it’s bulky, hard to store, and easy to forget—leading to him getting wet during the day.  
+- **Why:** Renting or borrowing an umbrella would reduce the burden of carrying one and improve comfort on rainy days.  
+
+### 4. Buddy App
+- **What:** He considered an app for connecting with study partners in class.  
+- **How:** He currently relies on emails or asking in person, which often leads to mixed results and uncertainty.  
+- **Why:** He believes a dedicated app would make it easier and more efficient to find reliable classmates for group projects.  
