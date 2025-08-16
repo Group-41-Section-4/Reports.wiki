@@ -172,3 +172,26 @@
 * *What:* The student described difficulties when joining group projects in classes with people she doesn’t know.
 * *How:* She usually ends up talking to whoever is nearby, but this can make her anxious because she doesn’t know their working style, which sometimes affects the group’s performance.
 * *Why:* She thinks an app to connect students with similar interests and study goals would make it easier to find compatible teammates and create a more comfortable group work environment.
+
+---
+### **Interview 8**
+
+*1. Cellphone Instead of Institutional ID Card*
+* *What:* The student suggested using a cellphone instead of the institutional ID card.
+* *How:* He explained that people always carry their phones, but the current app is slow, depends on battery, and isn’t reliable if the phone is stolen.
+* *Why:* He believes separating phone and ID options is important for security and convenience, making the entry process smoother.
+
+*2. Centralized App for Adult Life Information*
+* *What:* The student highlighted difficulties understanding procedures like health insurance, pensions, and government paperwork.
+* *How:* He described information as scattered, unclear, and often outdated across different sources.
+* *Why:* He thinks having a centralized app would make it easier to compare, verify, and access information in one place.
+
+*3. Umbrella Rental or Sharing Service*
+* *What:* The student expressed interest in having a practical solution for umbrellas on campus.
+* *How:* He usually doesn’t carry one because it’s bulky, hard to store, and easy to forget—leading to him getting wet during the day.
+* *Why:* Renting or borrowing an umbrella would reduce the burden of carrying one and improve comfort on rainy days.
+
+*4. App for Finding Study Partners*
+* *What:* The student considered an app for connecting with study partners in class.
+* *How:* He currently relies on emails or asking in person, which often leads to mixed results and uncertainty.
+* *Why:* He believes a dedicated app would make it easier and more efficient to find reliable classmates for group projects.
