@@ -119,3 +119,31 @@
 - **What:** In some classes, like CBUs, she has had to work in groups without knowing anyone.  
 - **How:** In those cases, she simply talks to the nearest person, and she feels this has not affected the quality of the work.  
 - **Why:** She thinks a tool to connect students could speed up the process, especially for people who do not want to interact directly at first.
+
+--
+
+### Interview 6
+
+*1. Cellphone Instead of Institutional ID Card*
+
+* *What:* The student suggested replacing the institutional card with an NFC-based app.
+* *How:* She explained that on several occasions she forgot her card, such as when going to a partial exam or when trying to access an external benefit, which caused delays and inconvenience. She believes tapping a phone with NFC would be faster than using QR codes.
+* *Why:* She thinks it would make the process smoother and more reliable, since students always carry their phones, reducing the risk of being locked out of important activities.
+
+*2. App for Adult Life Information*
+
+* *What:* The student mentioned struggling with official procedures such as the “solidarity pico y placa,” obtaining the military card, and understanding taxes.
+* *How:* She explained that while some information can be found online, it is often scattered, unclear, or filled with technical terms. In some cases, she even had to call institutions or go in person because the websites were not helpful.
+* *Why:* She believes consolidating all this information into a single, clear app would save time, reduce confusion, and prevent mistakes with serious consequences.
+
+*3. Umbrella Rental App (UmbrellaGo)*
+
+* *What:* The student expressed interest in an umbrella rental service on campus.
+* *How:* She explained that not having an umbrella has affected her in different contexts: walking between classes, waiting for public transport, or heading to the parking lot. Sometimes she forgets the umbrella at home because it was drying from the previous day.
+* *Why:* She believes having easy access to umbrellas or weather reminders would prevent delays, help her stay dry, and improve comfort during rainy days.
+
+*4. Buddy App*
+
+* *What:* The student described difficulties when joining group projects in classes with people she doesn’t know.
+* *How:* She usually ends up talking to whoever is nearby, but this can make her anxious because she doesn’t know their working style, which sometimes affects the group’s performance.
+* *Why:* She thinks an app to connect students with similar interests and study goals would make it easier to find compatible teammates and create a more comfortable group work environment.
