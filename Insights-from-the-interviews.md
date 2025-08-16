@@ -50,6 +50,29 @@
 
 ---
 
+## *Interview 3*
+
+### 1. Cellphone Instead of Institutional ID Card
+- ***What:*** The interviewee wants to use a cellphone as a substitute for their ID card.
+- ***How:*** The interviewee currently generates a QR code in the Uniandes app to enter when they forget their ID card.
+- ***Why:*** The interviewee believes it would improve the experience because they would not have to constantly generate QR codes. Forgetting the card has caused them to lose time because they had to generate the QR code, and sometimes the machines did not work, requiring them to ask security staff for help. The interviewee frequently forgets their card at home.
+
+### 2. App for Adult Life Information
+- ***What:*** The interviewee finds it difficult to find information about "adult-life procedures".
+- ***How:*** The interviewee asks their parents for help when they need information on procedures, which makes the experience easy for them.
+- ***Why:*** They believe it is hard to find this information because searching for it can be confusing. The interviewee thinks it would be important to have this information centralized so they can find it easily if their parents are not available to help. Examples of difficult procedures include requesting certificates, bank procedures, and notary's office procedures.
+
+### 3. Umbrella Rental App
+- ***What:*** The interviewee would like a more practical solution for having an umbrella available at all times.
+- ***How:*** The interviewee usually does not plan for the weather and often forgets their umbrella, which causes their clothes and backpack to get wet. They have started carrying an umbrella after realizing they often forget it. People sell umbrellas at the entrance when it rains, but the interviewee doesn't buy one because they already have several at home.
+- ***Why:*** The interviewee thinks it would be useful if someone could lend them an umbrella or if there was a more practical solution.
+
+### 4. App for Finding Study Partners
+- ***What:*** The interviewee would like a tool to connect with other students for group work or to ask questions.
+- ***How:*** Since the interviewee was doing a double major, they hardly knew anyone in their second major. They had to approach people to ask if they wanted to work on a project together or if they had notes. The interviewee felt uncomfortable and a bit embarrassed when doing this.
+- **Why:** Not knowing the people in a group affected the quality of the work because they didn't know how they worked. The interviewee believes a tool would be very useful, especially since they like studying in groups but sometimes have no one. It would also be helpful for asking specific doubts when teaching assistants don't reply.
+
+---
 ## **Interview 4**
 
 ### 1. NFC App Instead of ID Card
