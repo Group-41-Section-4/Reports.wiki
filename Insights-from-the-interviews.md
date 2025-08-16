@@ -120,7 +120,9 @@
 - **How:** In those cases, she simply talks to the nearest person, and she feels this has not affected the quality of the work.  
 - **Why:** She thinks a tool to connect students could speed up the process, especially for people who do not want to interact directly at first.
 
---
+
+***
+
 
 ### Interview 6
 
