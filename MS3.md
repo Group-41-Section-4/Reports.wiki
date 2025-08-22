@@ -6,6 +6,12 @@
 # Decision Process
 
 # Empathy Maps
+<img width="1151" height="524" alt="Empathy Map (2)" src="https://github.com/user-attachments/assets/6a5efac1-533c-4f80-a1ec-5bf39b770839" />
+<img width="1151" height="524" alt="Empathy Map (3)" src="https://github.com/user-attachments/assets/2b2eac91-3afa-49a6-a2e1-2d0ec6d1d32f" />
+<img width="1221" height="524" alt="Empathy Map (4)" src="https://github.com/user-attachments/assets/76f44d73-4946-4e58-87f9-ff216086daed" />
+<img width="1221" height="524" alt="Empathy Map (4)" src="https://github.com/user-attachments/assets/dac8632d-8dd9-4206-89fb-032671e39463" />
+<img width="1221" height="524" alt="Empathy Map (6)" src="https://github.com/user-attachments/assets/f6187692-0795-4b40-9ce5-329ba315473b" />
+<img width="1285" height="526" alt="Empathy Map (7)" src="https://github.com/user-attachments/assets/a790b619-239d-4f53-a3b2-b31d2b72ffec" />
 
 # Personas
 ![Persona1](https://github.com/user-attachments/assets/66bd3ef2-9cab-4c24-acb3-852c6df36de0)
