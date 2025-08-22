@@ -51,64 +51,26 @@ Then, in this second empathy map, we have a student of Computer Science that has
 
 # UmbrellaGo
 
-Our solution is called **UmbrellaGo**, an application that offers the service of renting an umbrella in different stations on campus so that people can go between buildings without getting wet.  
+Our solution is called UmbrellaGo, an application that offers the service of renting an umbrella in different stations on campus so that people can go between buildings without getting wet.  
 
-## Features
+It has:
 
-### Authentication
-- **Login Page**: The user can access their account with their email/username and password.  
-- **Signup Page**: The user needs to fill the following fields:
-  - First name  
-  - Last name  
-  - Age  
-  - Email  
-  - Password  
+- **A login page** where the user can access his account with his email/username and password.  
 
-### Main Navigation
-- **Homepage**:  
-  - Map to see the umbrella stations  
-  - Button to book an umbrella  
-  - Booking record  
+- **A signup page** where the user needs to fill the following fields: first name, last name, age, email, password.  
 
-- **Side-Bar Menu**:  
-  - Profile information  
-  - Notifications  
-  - Booking record  
-  - Payment methods  
+- **A homepage** where you can access the map to see the stations for the umbrellas, a button to book an umbrella, and a booking record.  
 
-### User Features
-- **User Profile Page**:  
-  - Photo  
-  - Name  
-  - Email  
-  - Password  
-  - Delete account button  
+- **A side-bar menu** that contains profile information, notifications, booking record and payment methods.  
 
-- **Notifications Page**:  
-  - List of all notifications  
-  - Button to delete notifications  
+- **A user profile page** that contains a photo, name, email, password, and a delete account button.  
 
-- **Booking Page (Pop-up over Homepage)**:  
-  - Button to reserve → leads to booking page  
-  - Option to book an umbrella using **NFC or QR code**  
-  - Button to mark the **end of booking**  
-  - Input field to report damage  
+- **A notifications page** where the user can see all the notifications they have and a button to delete them.  
 
-### Payment Management
-- **Payment Methods Page**:  
-  - List of all payment methods the user has  
-  - Button to add a new payment method  
+- **A booking page** that is a pop-up (which background is the homepage). It has a button to reserve that then leads to a page where there is a button to book an umbrella using NFC or QR code. At the end, there is a button that shows the end of the booking. There also is an input field to report damage.  
 
-- **Add Payment Method Page**:  
-  - Card number  
-  - Expiration date  
-  - CVC fields  
-  - Other payment methods  
-  - **Save** and **Cancel** buttons  
+- **A payment methods page** where there is a list of all the payment methods the user has. It also has a button to add a payment method.  
 
-### Booking Records
-- **Booking Record Page**:  
-  - List of all bookings with:
-    - Date  
-    - Origin  
-    - Destination  
+- **An add payment method page** that has a card number, expiration date, cvc fields, other methods and a save and cancel buttons.  
+
+- **A booking record page** where the user can see the list of all his bookings with date, origin and destination.  
