@@ -49,7 +49,7 @@ Then, in this second empathy map, we have a student of Computer Science that has
 
 # Description of the Solution
 
-# UmbrellaGo
+## UmbrellaGo
 
 Our solution is called UmbrellaGo, an application that offers the service of renting an umbrella in different stations on campus so that people can go between buildings without getting wet.  
 
