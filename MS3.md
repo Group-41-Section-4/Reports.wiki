@@ -8,5 +8,10 @@
 # Empathy Maps
 
 # Personas
+![Persona1](https://github.com/user-attachments/assets/66bd3ef2-9cab-4c24-acb3-852c6df36de0)
+![Persona2-Persona 2](https://github.com/user-attachments/assets/b56ff25b-a6e0-4c44-8ec1-a47df3364436)
+![Imagen de WhatsApp 2025-08-22 a las 11 54 13_ba2d3f05](https://github.com/user-attachments/assets/cb2e15da-7ef3-4bba-b46a-6a2d4ab68726)
+
+
 
 # Description of the Solution
