@@ -1,6 +1,25 @@
 # Brainstorming process
+For our brainstorming, we started by writing down as many ideas as possible on post-its. This helped us see different options and think about the possible needs that users might have. Everyone in the team shared ideas about things like functionalities, UI design, UX, payment methods, and other features for the app.
+
+After collecting everything, we organized the ideas into five categories:
+
+* Darling ideas
+* Longshots
+* Team favorites
+* User favorites
+* Rational ideas
+
+While sorting them, we discussed each one to decide where it fit best, trying to find a middle ground when we had different opinions.
+
+Once that was done, we looked at the priority of each idea to figure out which features were the most important both for users and for us as a team. That way, we could start planning what to develop first, based on all the work and artifacts we had already done.
+
+### First step of the brainstorming process - Ideas:
 <img width="1039" height="563" alt="image" src="https://github.com/user-attachments/assets/a2591539-a52f-488d-a6b6-dc33b12c6077" />
+
+### Second step of the brainstorming process - Categorization:
 <img width="1254" height="608" alt="image" src="https://github.com/user-attachments/assets/82dd3655-c882-4beb-9271-4291d50b8c11" />
+
+### Third step of the brainstorming process - Prioritization:
 <img width="1271" height="671" alt="image" src="https://github.com/user-attachments/assets/63d372cc-37d0-4801-a7be-ae4d7ad22583" />
 
 # Decision Process
