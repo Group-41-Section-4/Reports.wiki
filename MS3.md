@@ -48,3 +48,67 @@ Then, in this second empathy map, we have a student of Computer Science that has
 
 
 # Description of the Solution
+
+# UmbrellaGo
+
+Our solution is called **UmbrellaGo**, an application that offers the service of renting an umbrella in different stations on campus so that people can go between buildings without getting wet.  
+
+## Features
+
+### Authentication
+- **Login Page**: The user can access their account with their email/username and password.  
+- **Signup Page**: The user needs to fill the following fields:
+  - First name  
+  - Last name  
+  - Age  
+  - Email  
+  - Password  
+
+### Main Navigation
+- **Homepage**:  
+  - Map to see the umbrella stations  
+  - Button to book an umbrella  
+  - Booking record  
+
+- **Side-Bar Menu**:  
+  - Profile information  
+  - Notifications  
+  - Booking record  
+  - Payment methods  
+
+### User Features
+- **User Profile Page**:  
+  - Photo  
+  - Name  
+  - Email  
+  - Password  
+  - Delete account button  
+
+- **Notifications Page**:  
+  - List of all notifications  
+  - Button to delete notifications  
+
+- **Booking Page (Pop-up over Homepage)**:  
+  - Button to reserve → leads to booking page  
+  - Option to book an umbrella using **NFC or QR code**  
+  - Button to mark the **end of booking**  
+  - Input field to report damage  
+
+### Payment Management
+- **Payment Methods Page**:  
+  - List of all payment methods the user has  
+  - Button to add a new payment method  
+
+- **Add Payment Method Page**:  
+  - Card number  
+  - Expiration date  
+  - CVC fields  
+  - Other payment methods  
+  - **Save** and **Cancel** buttons  
+
+### Booking Records
+- **Booking Record Page**:  
+  - List of all bookings with:
+    - Date  
+    - Origin  
+    - Destination  
