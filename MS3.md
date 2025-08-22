@@ -34,7 +34,7 @@ Then, in this second empathy map, we have a student of Computer Science that has
 
 <img width="1221" height="524" alt="Empathy Map (4)" src="https://github.com/user-attachments/assets/76f44d73-4946-4e58-87f9-ff216086daed" />
 
-<img width="1221" height="524" alt="Empathy Map (4)" src="https://github.com/user-attachments/assets/dac8632d-8dd9-4206-89fb-032671e39463" />
+<img width="1221" height="532" alt="Empathy Map (8)" src="https://github.com/user-attachments/assets/587eff13-8217-4f1a-b86c-6f9dfa408488" />
 
 <img width="1221" height="524" alt="Empathy Map (6)" src="https://github.com/user-attachments/assets/f6187692-0795-4b40-9ce5-329ba315473b" />
 
