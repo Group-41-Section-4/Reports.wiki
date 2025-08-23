@@ -71,7 +71,9 @@ In the fifth empathy map we have a 20 year old foreign engineering student who g
 
 <img width="1221" height="524" alt="Empathy Map (6)" src="https://github.com/user-attachments/assets/f6187692-0795-4b40-9ce5-329ba315473b" />
 
-<img width="1285" height="526" alt="Empathy Map (7)" src="https://github.com/user-attachments/assets/a790b619-239d-4f53-a3b2-b31d2b72ffec" />
+In the last one we have a retired person who lives in Bogotá and often needs to move around the city for medical appointments or daily errands. He is careful with his health and feels more vulnerable to sudden weather changes, which makes her plan her outings with caution.
+
+<img width="1265" height="543" alt="Empathy Map (Mario)" src="https://github.com/user-attachments/assets/1672d6d9-21e5-4270-ba9b-52cfe88728d6" />
 
 # Personas
 ![Persona1](https://github.com/user-attachments/assets/66bd3ef2-9cab-4c24-acb3-852c6df36de0)
