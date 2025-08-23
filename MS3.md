@@ -24,6 +24,32 @@ Once that was done, we looked at the priority of each idea to figure out which f
 
 # Decision Process
 
+To select the idea we would develop during the semester, we followed a structured process that combined divergence and convergence strategies discussed in class, as well as the use of user research techniques.
+
+**1. Initial Problem Selection**
+In a first divergent phase, we identified four problems that we considered relevant to students and university staff:
+
+1. *Study Buddy* (platform for connecting study buddies).
+2. *Handbook of Errands* (digital guide for procedures).
+3. *Digital NFC ID card* (university ID on cell phones).
+4. *UmbrellaGo* (umbrella rental on campus).
+
+**2. User Interviews and Surveys**
+To validate these proposals, we conducted interviews and surveys that allowed us to understand how these problems affected users' daily lives. The findings showed that both the NFC digital card and the umbrella rental system generated greater interest and connected with real needs.
+
+* NFC solved the frequent forgetting of the physical card, but many students mentioned that it offered no differential value compared to the existing QR code.
+* UmbrellaGo, on the other hand, directly addressed a recurring frustration: vulnerability to unexpected rain in Bogotá and the inconvenience of always carrying an umbrella.
+
+**3. First convergence: NFC vs. UmbrellaGo**
+With this information, we conducted a brainstorming session focused on these two options. We categorized them into five groups (darling ideas, longshots, team favorites, user preferences, rational ideas). This allowed us to visualize how attractive the proposals were to both the team and users.
+The results showed that UmbrellaGo simultaneously garnered user preference and team enthusiasm, while the NFC idea was perceived as less innovative.
+
+**4. Deep Dive with Empathy Maps**
+To better understand the user experience in the rain, we created empathy maps for different users (students who forget umbrellas, people with a lot of supplies, public transportation users, and seniors). These exercises further highlighted the need for a practical and flexible solution to protect themselves from the rain without having to carry an umbrella.
+
+**5. Second Phase of Divergence and Prioritization**
+Now focused on UmbrellaGo, we conducted a second brainstorming session to come up with features, interface design, user experience, and payment methods. Then, through a new convergence phase, we prioritized the ideas based on their importance to users and technical feasibility. This defined the key elements for the future app.
+
 # Empathy Maps
 In this first empathy map, the user that is being represented is Laura a design student that has to carry a lot of things in her backpack. She's 21 years old and usually goes to the university everyday.
 
