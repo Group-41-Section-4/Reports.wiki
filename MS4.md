@@ -133,24 +133,22 @@ This is our Analytics persona. In this case, we selected "Alexander" a Marketing
 
 ## TYPE 2 – Direct User Experience
 **Q:** How many umbrellas are currently available at the station nearest to the user?  
-**Justification:** This is a Type 2 question because a **user** would be interested in knowing where to find an umbrella without walking between stations in the rain.  
+- **Justification:** This is a Type 2 question because a **user** would be interested in knowing where to find an umbrella without walking between stations in the rain.  
 
 **Q:** Is it likely to rain in the user’s current location within the next hour?  
-**Justification:** This is a Type 2 question because it directly **improves user experience**. The user benefits from knowing if it will rain soon so they can decide whether to rent an umbrella, making their daily interaction with the app more useful.  
+- **Justification:** This is a Type 2 question because it directly **improves user experience**. The user benefits from knowing if it will rain soon so they can decide whether to rent an umbrella, making their daily interaction with the app more useful.  
 
 **Q:** How many kilometers has the user avoided walking in the rain?
-
-**Justification:** This is a type 2 question because the information can be displayed to the user, highlighting the app’s usefulness. Presenting this data through a dynamic graph, showing how many kilometers were avoided over different time periods, would further emphasize the app’s value.
+- **Justification:** This is a type 2 question because the information can be displayed to the user, highlighting the app’s usefulness. Presenting this data through a dynamic graph, showing how many kilometers were avoided over different time periods, would further emphasize the app’s value.
 
 ---
 
 ## TYPE 3 – Business / Analytics Insights
 **Q:** Which feature are the users using more for renting: NFC or QR code?  
-**Justification:** This is a Type 3 question because knowing which feature is most used would help the **development and business team** decide which feature to prioritize and maintain in future iterations.  
+- **Justification:** This is a Type 3 question because knowing which feature is most used would help the **development and business team** decide which feature to prioritize and maintain in future iterations.  
 
 **Q:** What are the top 3 most frequently used features of the app?
-
-**Justification:** We consider this a type 3 question because identifying the three most frequently used features helps the development team refine and optimize them, ultimately enhancing the overall user experience.
+- **Justification:** We consider this a type 3 question because identifying the three most frequently used features helps the development team refine and optimize them, ultimately enhancing the overall user experience.
 
 ---
 
