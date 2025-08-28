@@ -118,6 +118,9 @@ This is our Analytics persona. In this case, we selected "Alexander" a Marketing
 ---
 
 # Context Canvas
+<img width="2400" height="1271" alt="Context Canvas drawio" src="https://github.com/user-attachments/assets/ad1505e3-0384-48f5-bumbrela17968c3f" />
+
+
 
 # Business Questions
 ---
