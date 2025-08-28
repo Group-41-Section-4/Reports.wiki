@@ -71,6 +71,49 @@ We could install multiple umbrella stations at the most crowded points on campus
 # Extra Persona
 
 # PAS (Problems, Alternatives, Solutions)
+---
+
+### 1. Forgetful Student
+- **Problem:** A student often forgets her umbrella and ends up soaked on the way to class, which makes her uncomfortable and sometimes late.  
+- **Alternative:** She checks the sky before leaving, checks the forecast apps, or buys a new umbrella on the street.  
+- **Solution:** An app that lets her quickly rent an umbrella from the nearest stand on campus and return it later at any station.  
+
+---
+
+### 2. International Student
+- **Problem:** An international student doesn’t always understand local weather patterns, so she often gets caught by surprise when it rains.  
+- **Alternative:** She tries to wait under a roof until the rain stops, or just walks quickly and gets wet.  
+- **Solution:** An app that sends rain alerts and shows available umbrella rentals around campus, helping her avoid unexpected rain.  
+
+---
+
+### 3. Public Transportation User
+- **Problem:** A student who uses public transportation cannot carry an umbrella because if he uses it, he has nowhere to put it, and if he carries it, he might get other people wet.  
+- **Alternative:** He carries a plastic bag to store the umbrella there.  
+- **Solution:** Rent an umbrella that can be left at the bus station.  
+
+---
+
+### 4. Quick Campus Trip
+- **Problem:** A student doesn’t have an umbrella and it starts to rain; he needs to go quickly to another building but doesn’t want his bag to get wet.  
+- **Alternative:** He can run and protect his bag with his body, but he will get wet.  
+- **Solution:** An app that lets him rent an umbrella fast for that trip.  
+
+---
+
+### 5. Student Carrying Many Things
+- **Problem:** A student is carrying many things in their hands and backpack just as it starts raining. They didn’t bring an umbrella because they didn’t want to deal with the extra weight.  
+- **Alternative:** They must run to class and risk their materials getting soaking wet.  
+- **Solution:** The app allows them to rent an umbrella so their materials stay dry while they get to class.  
+
+---
+
+### 6. Exam Situation
+- **Problem:** A student has an exam at the other side of campus when it starts raining. She must arrive quickly, or the professor won’t let her in.  
+- **Alternative:** She runs through the rain, arrives soaked, and risks getting sick.  
+- **Solution:** She rents an umbrella through the app and gets to her exam quickly and dry.  
+
+---
 
 # Context Canvas
 
