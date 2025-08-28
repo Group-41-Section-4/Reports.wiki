@@ -118,5 +118,28 @@ We could install multiple umbrella stations at the most crowded points on campus
 # Context Canvas
 
 # Business Questions
+---
+
+## TYPE 1 – Technical Performance
+**Q:** What is the failure rate of the NFC tap when unlocking an umbrella?  
+**Justification:** This is a Type 1 question because it focuses on the **technical performance** of the app. The information is useful for the **development team** to detect errors in the NFC functionality and improve reliability.  
+
+---
+
+## TYPE 2 – Direct User Experience
+**Q:** How many umbrellas are currently available at the station nearest to the user?  
+**Justification:** This is a Type 2 question because a **user** would be interested in knowing where to find an umbrella without walking between stations in the rain.  
+
+**Q:** Is it likely to rain in the user’s current location within the next hour?  
+**Justification:** This is a Type 2 question because it directly **improves user experience**. The user benefits from knowing if it will rain soon so they can decide whether to rent an umbrella, making their daily interaction with the app more useful.  
+
+---
+
+## TYPE 3 – Business / Analytics Insights
+**Q:** Which feature are the users using more for renting: NFC or QR code?  
+**Justification:** This is a Type 3 question because knowing which feature is most used would help the **development and business team** decide which feature to prioritize and maintain in future iterations.  
+
+---
+
 
 # VD Map
