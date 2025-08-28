@@ -69,6 +69,8 @@ We could install multiple umbrella stations at the most crowded points on campus
 
 
 # Extra Persona
+This is our Analytics persona. In this case, we selected "Alexander" a Marketing Director of the Universidad de los Andes. He seeks to obtain insights from the students information.
+<img width="1551" height="1801" alt="A  Persona drawio" src="https://github.com/user-attachments/assets/61172c80-aead-4cbd-bc87-690673abe589" />
 
 # PAS (Problems, Alternatives, Solutions)
 ---
