@@ -61,7 +61,7 @@ We could install multiple umbrella stations at the most crowded points on campus
   - Alternative payment methods  
   - *Save* and *Cancel* buttons  
 
-**Booking History ** 
+**Booking History** 
 - List of past reservations with:  
   - Date  
   - Origin  
