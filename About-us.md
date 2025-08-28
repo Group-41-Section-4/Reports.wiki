@@ -1,4 +1,4 @@
-## Members group
+## Group members
 
 - **Santiago Celis**
 
