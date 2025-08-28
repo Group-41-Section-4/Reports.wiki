@@ -21,7 +21,7 @@ We could install multiple umbrella stations at the most crowded points on campus
 - **Login screen**: users can sign in with their email/username and password.  
 - **Sign-up screen**: requires first name, last name, age, email, and password.  
 
-**Main Navigation ** 
+**Main Navigation** 
 - **Homepage**:  
   - Interactive map with umbrella stations  
   - Button to reserve an umbrella  
@@ -33,7 +33,7 @@ We could install multiple umbrella stations at the most crowded points on campus
   - Booking history  
   - Payment options  
 
-**User Profile ** 
+**User Profile** 
 - Profile picture  
 - Name  
 - Email  
@@ -44,7 +44,7 @@ We could install multiple umbrella stations at the most crowded points on campus
 - List of all alerts  
 - Button to clear notifications  
 
-#### Booking  
+**Booking** 
 - **Booking pop-up** (overlaying the homepage):  
   - Button to start a reservation  
   - Booking confirmation using **NFC** or **QR code**  
