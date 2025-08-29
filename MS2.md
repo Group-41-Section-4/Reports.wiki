@@ -344,3 +344,10 @@ Finally, here you'll find the summaries that show the most relevant aspects of e
 
 ## NFC App
 ![JourneyMapUWallet](https://github.com/user-attachments/assets/26e3a54c-eb22-4c59-bcf6-d074fd895958)
+
+---
+# Prototype
+
+The following is the link for the prototype video:
+
+https://drive.google.com/file/d/1jHYGyslk-CTzuak74JUd0BJCV0aGHJg5/view?usp=drive_link
