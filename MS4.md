@@ -168,4 +168,8 @@ This is our Analytics persona. In this case, we selected "Alexander" a Marketing
 
 
 # VD Map
-<img width="3865" height="3620" alt="Desarrollo ágil" src="https://github.com/user-attachments/assets/63cf92bc-c5ea-4cd1-9b3f-4a47d6e4cc13" />
+### VD Map - Elements
+<img width="6676" height="2393" alt="Convenciones" src="https://github.com/user-attachments/assets/bc48bfd7-2edd-437a-b25f-5ce6b60f6efe" />
+### Map
+<img width="6471" height="3893" alt="DiagramaVD" src="https://github.com/user-attachments/assets/a98c9070-0ed2-42ca-a1ee-7cdffcb74424" />
+
