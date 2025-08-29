@@ -117,6 +117,20 @@ This is our Analytics persona. In this case, we selected "Alexander" a Marketing
 
 ---
 
+### 7. Professor Situation
+- **Problem:** A professor has a high-value laptop and important papers to work on, but it starts raining unexpectedly on the way to class, and he's worried about his materials getting wet. 
+- **Alternative:** He can either run and risk damaging his laptop and documents or wait for the rain to stop, which might make him late for their lecture.
+- **Solution:** An app that allows him to quickly rent a durable umbrella to protect his valuable belongings on their trip across campus.
+
+---
+
+### 8. Student That lives in Campus Situation
+- **Problem:** A student lives on campus and has an umbrella, but they often forget to take it with him when he leave his dormitory and get caught in the rain.  
+- **Alternative:** He has to go all the way back to his room to get his umbrella, which wastes time and is inconvenient, especially if he is already far from his dormitory.
+- **Solution:** An app that provides a convenient and readily available umbrella rental service, eliminating the need to remember to carry his own umbrella. 
+
+---
+
 # Context Canvas
 
 ![Context Canvas](https://github.com/user-attachments/assets/8247a126-b04a-4552-b1be-e41d8c617421)
