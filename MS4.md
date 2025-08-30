@@ -174,4 +174,5 @@ Link for a better visualization: [VD Map](https://lucid.app/lucidspark/f62938cb-
 
 ### Map
 <img width="6471" height="3893" alt="DiagramaVD" src="https://github.com/user-attachments/assets/a98c9070-0ed2-42ca-a1ee-7cdffcb74424" />
+![Desarrollo ágil](https://github.com/user-attachments/assets/71f1404b-07c1-4072-8a58-ad408aa9a285)
 
