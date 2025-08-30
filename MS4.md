@@ -168,11 +168,7 @@ This is our Analytics persona. In this case, we selected "Alexander" a Marketing
 
 
 # VD Map
-Link for a better visualization: [VD Map](https://lucid.app/lucidspark/f62938cb-8862-4735-8fb0-1a8c88de8079/edit?viewport_loc=-3148%2C-1644%2C7490%2C3560%2C0_0&invitationId=inv_b1d74040-06b9-400f-92a5-6c2314d208f9 )
-### VD Map - Elements
-<img width="6676" height="2393" alt="Convenciones" src="https://github.com/user-attachments/assets/bc48bfd7-2edd-437a-b25f-5ce6b60f6efe" />
-
-### Map
-<img width="6471" height="3893" alt="DiagramaVD" src="https://github.com/user-attachments/assets/a98c9070-0ed2-42ca-a1ee-7cdffcb74424" />
-![Desarrollo ágil](https://github.com/user-attachments/assets/71f1404b-07c1-4072-8a58-ad408aa9a285)
-
+Link for a better visualization: [VD Map](https://lucid.app/lucidspark/f62938cb-8862-4735-8fb0-1a8c88de8079/edit?viewport_loc=-3148%2C-
+<div style="width: 100%; height: 600px; overflow: auto; border: 1px solid #ccc;">
+  <img src="https://github.com/user-attachments/assets/71f1404b-07c1-4072-8a58-ad408aa9a285" alt="Desarrollo ágil" />
+</div>
