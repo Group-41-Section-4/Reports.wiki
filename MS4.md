@@ -221,4 +221,3 @@ Link for a better visualization: [VD Map](https://lucid.app/lucidspark/f62938cb-
   <img src="https://github.com/user-attachments/assets/71f1404b-07c1-4072-8a58-ad408aa9a285" alt="Desarrollo ágil" />
 </div>
 
-In the Map, climate data is represented by a dotted line, indicating that it is external data whose source, accessibility, and quality are still unknown.
