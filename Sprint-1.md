@@ -137,6 +137,7 @@ In the last one we have a retired person who lives in Bogotá and often needs to
 ---
 
 **TYPE 1 – Technical Performance**
+
 **Q:** What is the failure rate of the NFC tap when unlocking an umbrella?  
 **Justification:** This is a Type 1 question because it focuses on the **technical performance** of the app. The information is useful for the **development team** to detect errors in the NFC functionality and improve reliability.  
 
@@ -146,6 +147,7 @@ In the last one we have a retired person who lives in Bogotá and often needs to
 ---
 
 **TYPE 2 – Direct User Experience**
+
 **Q:** How many umbrellas are currently available at the station nearest to the user?  
 - **Justification:** This is a Type 2 question because a **user** would be interested in knowing where to find an umbrella without walking between stations in the rain.  
 
@@ -155,13 +157,14 @@ In the last one we have a retired person who lives in Bogotá and often needs to
 **Q:** How many kilometers has the user avoided walking in the rain?
 - **Justification:**  This is type 2 because the information could be used to provide the user with weather-based recommendations or alternative routes. By showing how many kilometers of rain avoided, the app reinforces its usefulness and can improve decision-making for future trips.
 
-**Q:** Has the user saved time by renting an umbrella instead of waiting for the rain to stop?  
+**Q:** How much time has the user saved time by renting an umbrella instead of waiting for the rain to stop?  
 - **Justification:** This is type 2 because the information reinforces the value of the service for the user, making them feel more satisfied and confident that using the app is helping them in their daily life.
 
 
 ---
 
 **TYPE 3 – Business / Analytics Insights**
+
 **Q:** Which feature are the users using more for renting: NFC or QR code?  
 - **Justification:** This is a Type 3 question because knowing which feature is most used would help the **development and business team** decide which feature to prioritize and maintain in future iterations.  
 
@@ -178,6 +181,7 @@ In the last one we have a retired person who lives in Bogotá and often needs to
 ---
 
 **TYPE 4 – Benefits from Data**
+
 **Q:** What is the frequency of booking at the same place?
 - **Justification:** It allows the data scientist to know the behavior of the user in order to improve the disposition of the booking spots and analyse data to propose data based solutions.
 
@@ -188,6 +192,7 @@ In the last one we have a retired person who lives in Bogotá and often needs to
 ---
 
 **TYPE 5 – Mixed Value**
+
 **Q:** In which locations do users open the app most frequently to look for an umbrella?.
 - **Justification:** It allows people to decide where to set up new stations and to know where most pedestrians walk.
 
