@@ -106,6 +106,29 @@
 
 
 # Empathy Maps
+In this first empathy map, the user that is being represented is Laura a design student that has to carry a lot of things in her backpack. She's 21 years old and usually goes to the university everyday.
+
+<img width="1151" height="524" alt="Empathy Map (2)" src="https://github.com/user-attachments/assets/6a5efac1-533c-4f80-a1ec-5bf39b770839" />
+
+Then, in this second empathy map, we have a student of Computer Science that has many umbrellas at home however, he never brings them. He's 22 years old and he has good tech skills, but he's quite forgetful.
+
+<img width="1151" height="524" alt="Empathy Map (3)" src="https://github.com/user-attachments/assets/2b2eac91-3afa-49a6-a2e1-2d0ec6d1d32f" />
+
+In the third empathy map, we have a student who takes public transportation every day. He doesn’t carry an umbrella.
+
+<img width="1221" height="524" alt="Empathy Map (4)" src="https://github.com/user-attachments/assets/76f44d73-4946-4e58-87f9-ff216086daed" />
+
+In the fourth empathy map we have a Humanities major that has to take all her textbooks all throughout campus. She's 20 years old, comes to school every single day and is not very good with techonology since she only uses her phone for social media and to make calls.
+
+<img width="1221" height="532" alt="Empathy Map (8)" src="https://github.com/user-attachments/assets/587eff13-8217-4f1a-b86c-6f9dfa408488" />
+
+In the fifth empathy map we have a 20 year old foreign engineering student who goes to university every day and does not know how Bogotá’s weather works.
+
+<img width="1221" height="524" alt="Empathy Map (6)" src="https://github.com/user-attachments/assets/f6187692-0795-4b40-9ce5-329ba315473b" />
+
+In the last one we have a retired person who lives in Bogotá and often needs to move around the city for medical appointments or daily errands. He is careful with his health and feels more vulnerable to sudden weather changes, which makes her plan her outings with caution.
+
+<img width="1265" height="543" alt="Empathy Map (Mario)" src="https://github.com/user-attachments/assets/1672d6d9-21e5-4270-ba9b-52cfe88728d6" />
 
 # Business Questions
 
