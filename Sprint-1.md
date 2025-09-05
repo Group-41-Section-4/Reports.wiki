@@ -88,7 +88,7 @@
 ---
 
 # Context Canvas
-<div>
+<div style="width: 100%; height: 600px; overflow: auto; border: 1px solid #ccc;">
    <img width="2400" height="1271" alt="image" src="https://github.com/user-attachments/assets/e88a0df0-678a-4d05-bb4f-9e8107192cbd" />
 </div>
 
