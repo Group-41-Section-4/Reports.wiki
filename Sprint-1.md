@@ -103,6 +103,7 @@
 ![Imagen de WhatsApp 2025-08-22 a las 11 54 13_ba2d3f05](https://github.com/user-attachments/assets/cb2e15da-7ef3-4bba-b46a-6a2d4ab68726)
 
 ## Analytics Persona
+<img width="1551" height="1801" alt="image" src="https://github.com/user-attachments/assets/c2b3522b-a8df-49ef-bedb-e98d0b12efa8" />
 
 
 # Empathy Maps
