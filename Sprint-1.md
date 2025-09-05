@@ -281,6 +281,13 @@ How do the spikes in umbrella loans correlate with class entry and exit schedule
 ---
 
 # VD Map
+Link for a better visualization: [VD Map](https://lucid.app/lucidspark/f62938cb-8862-4735-8fb0-1a8c88de8079/edit?viewport_loc=-3194%2C-1772%2C6920%2C3912%2C0_0&invitationId=inv_b1d74040-06b9-400f-92a5-6c2314d208f9)
+
+In the Map, climate data is represented by a dotted line, indicating that it is external data whose source, accessibility, and quality are still unknown.
+
+<div style="width: 100%; height: 600px; overflow: auto; border: 1px solid #ccc;">
+  <img src="https://github.com/user-attachments/assets/3c3ecf64-fd95-4688-8b1f-2e2fcd50c9c3" alt="Desarrollo ágil" />
+</div>
 
 # Functional Scenarios
 
