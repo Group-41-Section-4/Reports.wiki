@@ -348,4 +348,8 @@ Luis knows he will leave the lab at 8 p.m., and the forecast predicts rain. He o
 
 
 # Video
+
+
 # Prototype
+firts version
+(fignma)[https://www.figma.com/design/EKTWCB3OXkX4aNJ3Dq4345/UI?node-id=0-1&t=XgeHbseDvrZJi4ys-1]
