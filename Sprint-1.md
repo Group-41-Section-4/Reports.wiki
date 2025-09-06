@@ -188,23 +188,23 @@ Save time and stay dry on any journey
 # Empathy Maps
 In this first empathy map, the user that is being represented is Laura a design student that has to carry a lot of things in her backpack. She's 21 years old and usually goes to the university everyday.
 
-<img width="1151" height="524" alt="Empathy Map (2)" src="https://github.com/user-attachments/assets/6a5efac1-533c-4f80-a1ec-5bf39b770839" />
+<img width="1066" height="522" alt="image" src="https://github.com/user-attachments/assets/966e37e8-a3b2-4d67-be40-75ce8b2e0f54" />
 
 Then, in this second empathy map, we have a student of Computer Science that has many umbrellas at home however, he never brings them. He's 22 years old and he has good tech skills, but he's quite forgetful.
 
-<img width="1151" height="524" alt="Empathy Map (3)" src="https://github.com/user-attachments/assets/2b2eac91-3afa-49a6-a2e1-2d0ec6d1d32f" />
+<img width="1097" height="505" alt="image" src="https://github.com/user-attachments/assets/020f1410-b057-430d-9dc7-8006b975f763" />
 
 In the third empathy map, we have a student who takes public transportation every day. He doesn’t carry an umbrella.
 
-<img width="1221" height="524" alt="Empathy Map (4)" src="https://github.com/user-attachments/assets/76f44d73-4946-4e58-87f9-ff216086daed" />
+<img width="1079" height="466" alt="image" src="https://github.com/user-attachments/assets/5ac283c2-c682-4f1c-8541-b121d114818c" />
 
-In the fourth empathy map we have a Humanities major that has to take all her textbooks all throughout campus. She's 20 years old, comes to school every single day and is not very good with techonology since she only uses her phone for social media and to make calls.
+In the fourth empathy map we have Camila. She is a 35 year old administrative staff member at the university. She often needs to move between buildings carrying documents or office supplies. Unlike students, she cannot simply wait for the rain to stop: her work requires her to continue despite the weather.
 
-<img width="1221" height="532" alt="Empathy Map (8)" src="https://github.com/user-attachments/assets/587eff13-8217-4f1a-b86c-6f9dfa408488" />
+<img width="1088" height="478" alt="image" src="https://github.com/user-attachments/assets/cf4531f4-5fdb-4756-96dc-8609b2359a69" />
 
 In the fifth empathy map we have a 20 year old foreign engineering student who goes to university every day and does not know how Bogotá’s weather works.
 
-<img width="1221" height="524" alt="Empathy Map (6)" src="https://github.com/user-attachments/assets/f6187692-0795-4b40-9ce5-329ba315473b" />
+<img width="1086" height="462" alt="image" src="https://github.com/user-attachments/assets/2c932c27-c765-4d2e-afb3-d08e32f6969b" />
 
 In the last one we have a retired person who lives in Bogotá and often needs to move around the city for medical appointments or daily errands. He is careful with his health and feels more vulnerable to sudden weather changes, which makes her plan her outings with caution.
 
