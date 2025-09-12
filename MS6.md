@@ -54,4 +54,64 @@ https://www.figma.com/proto/EKTWCB3OXkX4aNJ3Dq4345/UI?node-id=10-28&t=DBy4fNw4O4
 
 **Canva:** https://www.canva.com/design/DAGytfxvWPg/b_MV1asu2zr2YS9XjSEmqw/edit?utm_content=DAGytfxvWPg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
+## Navigational Patterns
+
+
+### 1. Onboarding & Authentication
+- **Pattern:** Linear navigation (step-by-step flow).
+- **Screens:** 
+  - Splash → Sign Up → Login → Home.
+
+---
+
+### 2. Primary Navigation (Home + Map)
+- **Pattern:** Bottom navigation bar + Floating Action Button (FAB).
+- **Details:** 
+  - Map-based Home is the central hub.
+  - FAB at the bottom center for the main action (Rent umbrela).
+
+---
+
+### 3. Station & Rental Flow
+- **Pattern:** Hierarchical drill-down navigation.
+- **Details:**
+  - Home (map) → Station details (Home2) → Rental (NFC activation).
+
+---
+
+### 4. Secondary Navigation (Drawer / Side Panel)
+- **Pattern:** Navigation drawer for less-frequent but essential options.
+- **Options available:**
+  - Configuration
+  - Reservation history
+  - Payment methods
+  - Subscription
+  - Help
+
+---
+
+### 5. Account & Settings
+- **Pattern:** Stack navigation (list → detail).
+- **Examples:**
+  - Reservation history → detailed list.
+  - Configuration → user settings.
+  - Notifications → alerts list.
+  - Account → profile details.
+  - Help → FAQs, tutorials, contact.
+
+---
+
+### 6. Payment Methods
+- **Pattern:** Carousel selection.
+- **Details:** 
+  - Users swipe between cards (e.g., credit cards, NuBank).
+
+---
+
+### 7. Subscription Flow
+- **Pattern:** Wizard-like linear flow.
+- **Details:** 
+  - Select subscription plan → confirm → manage.
+
+---
 
