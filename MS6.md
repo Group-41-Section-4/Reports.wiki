@@ -26,6 +26,11 @@ https://www.figma.com/proto/EKTWCB3OXkX4aNJ3Dq4345/UI?node-id=10-28&t=DBy4fNw4O4
 ### Decisions
 
 **Font:** We chose _Roboto Slab_ because it is a clean, easy-to-read font that will make the app accessible to most people, including dyslexics. Additionally, we chose _Hepta Slab _ for titles because it really draw the eye to it when it is present in a window in the app.
-<img width="336" height="187" alt="image" src="https://github.com/user-attachments/assets/2c37d118-3db7-4333-acba-30d1dcf17fca" />
+
+<img width="890" height="433" alt="image" src="https://github.com/user-attachments/assets/34ec008b-2c81-4b8f-881a-e7d1c4f7fbde" />
+
+
 
 **Color palette**
+
+<img width="336" height="187" alt="image" src="https://github.com/user-attachments/assets/2c37d118-3db7-4333-acba-30d1dcf17fca" />
