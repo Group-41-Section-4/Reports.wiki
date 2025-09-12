@@ -25,12 +25,32 @@ https://www.figma.com/proto/EKTWCB3OXkX4aNJ3Dq4345/UI?node-id=10-28&t=DBy4fNw4O4
 
 ### Decisions
 
-**Font:** We chose _Roboto Slab_ because it is a clean, easy-to-read font that will make the app accessible to most people, including dyslexics. Additionally, we chose _Hepta Slab _ for titles because it really draw the eye to it when it is present in a window in the app.
+**Font:** We chose _Roboto Slab_ because it is a clean, easy-to-read font that will make the app accessible to most people, including dyslexics. Additionally, we chose _Hepta Slab _ for titles because it really draws the eye to it when it is present in a window in the app.
 
 <img width="890" height="433" alt="image" src="https://github.com/user-attachments/assets/34ec008b-2c81-4b8f-881a-e7d1c4f7fbde" />
 
 
 
-**Color palette**
+**Color palette:** We chose color __#28BCEF__ (sky blue) since it evokes the sky and, thus, helps associate the app with the weather. Additionally, red __#FC5152__ was chosen since it really pops up on the screen and guides the users eyes to the call-to-action buttons we want them to press. Moreover, we chose yellow _#FCE55F_ because it plays well with the aforementioned colors and is an essential part of out logo that evokes a raincoat. Finally, blue _#001242_ (dark blue) was chosen because that is the color of the raindrops on out first screen and it brings to memory rain falling from the sky.
 
 <img width="336" height="187" alt="image" src="https://github.com/user-attachments/assets/2c37d118-3db7-4333-acba-30d1dcf17fca" />
+
+**Icons: **
+The icons bellow are going to be used to show the user the stations where umbrellas are available (blue icon) and those where they are not (grey).
+
+<img width="52" height="87" alt="image" src="https://github.com/user-attachments/assets/03f4caf8-d484-42c0-8504-854b7e56f9b8" />
+
+The next icon is the call-to-action button which will be used to guide the user to the rent an umbrela window. 
+
+<img width="39" height="35" alt="image" src="https://github.com/user-attachments/assets/ca981724-2be9-4460-8319-a691a314f6b5" />
+
+Bellow the tentative icons for the app thumbnail can be seen. They contain a keyword from the app name and raindrop
+
+<img width="377" height="166" alt="image" src="https://github.com/user-attachments/assets/91636b84-7edb-4c47-b1f4-c988aecac9df" />
+
+**Images:**
+<img width="702" height="507" alt="image" src="https://github.com/user-attachments/assets/5c30282a-a008-4345-98cc-7b352f784183" />
+
+**Canva: ** https://www.canva.com/design/DAGytfxvWPg/b_MV1asu2zr2YS9XjSEmqw/edit?utm_content=DAGytfxvWPg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+
+
