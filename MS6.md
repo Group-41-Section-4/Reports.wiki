@@ -1,4 +1,4 @@
 # MS6 Deliverables
-## value Proposition
+## Value Proposition
 
 ## UI/UX Design
