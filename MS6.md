@@ -35,22 +35,23 @@ https://www.figma.com/proto/EKTWCB3OXkX4aNJ3Dq4345/UI?node-id=10-28&t=DBy4fNw4O4
 
 <img width="336" height="187" alt="image" src="https://github.com/user-attachments/assets/2c37d118-3db7-4333-acba-30d1dcf17fca" />
 
-**Icons: **
-The icons bellow are going to be used to show the user the stations where umbrellas are available (blue icon) and those where they are not (grey).
+**Icons:**
+* The icons bellow are going to be used to show the user the stations where umbrellas are available (blue icon) and those where they are not (grey).
 
 <img width="52" height="87" alt="image" src="https://github.com/user-attachments/assets/03f4caf8-d484-42c0-8504-854b7e56f9b8" />
 
-The next icon is the call-to-action button which will be used to guide the user to the rent an umbrela window. 
+* The next icon is the call-to-action button which will be used to guide the user to the rent an umbrela window. 
 
 <img width="39" height="35" alt="image" src="https://github.com/user-attachments/assets/ca981724-2be9-4460-8319-a691a314f6b5" />
 
-Bellow the tentative icons for the app thumbnail can be seen. They contain a keyword from the app name and raindrop
+* Bellow the tentative icons for the app thumbnail can be seen. They contain a keyword from the app name and raindrop
 
 <img width="377" height="166" alt="image" src="https://github.com/user-attachments/assets/91636b84-7edb-4c47-b1f4-c988aecac9df" />
 
 **Images:**
+
 <img width="702" height="507" alt="image" src="https://github.com/user-attachments/assets/5c30282a-a008-4345-98cc-7b352f784183" />
 
-**Canva: ** https://www.canva.com/design/DAGytfxvWPg/b_MV1asu2zr2YS9XjSEmqw/edit?utm_content=DAGytfxvWPg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+**Canva:** https://www.canva.com/design/DAGytfxvWPg/b_MV1asu2zr2YS9XjSEmqw/edit?utm_content=DAGytfxvWPg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 
