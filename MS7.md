@@ -1,3 +1,19 @@
+## Value Proposition
+
+### Sombri-Ya
+
+**Slogans:** "Bogotá's weather is unpredictable. Your journey shouldn't be." and "Save time and stay dry on any journey."
+
+For the university student that is caught off-guard by a sudden rainy day, Sombri-Ya is the on-demand umbrella rental service that guarantees you get across campus dry, without the hassle. Unlike the alternatives of waiting, getting soaked, or making a panic purchase, we turn a frustrating problem into a seamless, two-minute solution. 
+
+**Why Sombri-Ya is the smarter choice?**
+
+* _**Go lighter:**_ here’s no need to carry your own umbrella around all day for a rain that might not even happen. Just grab one when you need it and drop it off when you're done. It means a lighter bag and never having to deal with a dripping umbrella in class again.
+
+* _**Keep your schedule moving:**_ Getting stuck in one building while your next class is across campus is a classic Bogotá problem. Instead of waiting for the rain to clear and risking being late, you can just grab an umbrella and get going instantly. It’s about keeping your day on track, no matter the weather.
+
+* _**The smarter option:**_ We’ve all been there buying a cheap umbrella out of desperation, only for it to flip inside out and break minutes later. Sombri-Ya ends that cycle. You get access to a reliable umbrella for less than the cost of a disposable one, and it's a choice you can feel good about, less waste, less clutter.
+
 ## Smart features
 
 The Smart features of our app help us generate value as follows: 
