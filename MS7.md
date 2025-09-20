@@ -4,7 +4,7 @@
 
 **Slogans:** "Bogotá's weather is unpredictable. Your journey shouldn't be." and "Save time and stay dry on any journey."
 
-For the university student that is caught off-guard by a sudden rainy day, Sombri-Ya is the on-demand umbrella rental service that guarantees you get across campus dry, without the hassle. Unlike the alternatives of waiting, getting soaked, or making a panic purchase, we turn a frustrating problem into a seamless, two-minute solution. 
+For the university student that is caught off guard by a sudden rainy day, Sombri-Ya is the on-demand umbrella rental service that guarantees you get across campus dry, without the hassle. Unlike the alternatives of waiting, getting soaked, or making a panic purchase, we turn a frustrating problem into a seamless, two-minute solution. 
 
 **Why Sombri-Ya is the smarter choice?**
 
