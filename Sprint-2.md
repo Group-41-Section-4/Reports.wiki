@@ -16,7 +16,7 @@
 ### Deployment diagram
 <img width="1191" height="721" alt="Sombri_ya-Digrama de despliegue drawio" src="https://github.com/user-attachments/assets/297af1f8-85a6-4e65-924e-56a6d24e35dc" />
 
-### Rationale 
+### General Rationale 
 --- 
 
 # List of all implemented features
