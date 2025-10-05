@@ -44,6 +44,8 @@ The storage layer is responsible for saving all ingested data in a structured an
 Here the data that has been collected from different sources is aggregated, combined, and analyzed to generate valuable insights. The main tools used are Python, with libraries such as _Pandas, NumPy,_ and _Matplotlib_) and SQL queries, which support the analysis of KPIs like the number of rentals per station or the average rental duration. Here we can include machine learning models for predictive analytics, such as demand forecasting based on weather patterns. 
 ### 5. Presentation Layer
 Lastly, this layer focuses on delivering insights and visualizing results obtained from the previous stages. Dashboards created in Power BI or Tableau connect directly to the processed dataset to display key metrics such as daily rentals, station occupancy rates, correlations between weather and demands, and average rental durations. Additionally, the system can generate push notifications or alerts when anomalies or trends are detected. With this interactive dashboards and visual reports, the team will be able to make better real-time decisions and montior the performance of the project. 
+### Diagram:
+<img width="881" height="351" alt="Sombri_ya-Analytics Pipeline drawio" src="https://github.com/user-attachments/assets/1b4deac7-b774-4072-b14e-a879222cb05e" />
 
 ---
 
@@ -78,3 +80,4 @@ Our design choices were driven by the need for a scalable, secure, and maintaina
 ---
 
 # Video
+Link: https://youtu.be/Kd32D5As-Vw
