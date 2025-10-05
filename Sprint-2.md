@@ -76,6 +76,15 @@ Our design choices were driven by the need for a scalable, secure, and maintaina
 --- 
 
 # List of all implemented features
+The following features were implemented in this sprint, providing a functional core for the Sombri-Ya application:
+
+1. **Real-Time Map with Station Markers:** The home screen now displays a functional Google Map centered on the user's current location. It dynamically fetches and displays markers for nearby umbrella stations from the backend.
+2. **Dynamic User Profile Management:** The profile screen is now functional, allowing users to view their information. It includes logic for editing fields (name, email, password) and features confirmation dialogs for deactivating or deleting an account.
+3. **Functional Rental History:** The history page was connected to the backend to display a real, scrollable list of a user's past completed rentals, including date and duration.
+4. **Live Weather Notifications:** The notification system was integrated with the OpenWeather API to generate real-time alerts for users if there is a high probability of rain in their area.
+5. **Rental Reminder Notifications:** The notification system now actively polls the backend to check if a user has an ongoing rental and creates a reminder to return the umbrella, preventing duplicate notifications for the same rental.
+6. **Robust Location Handling:** The application now properly requests location permissions and prompts the user to enable their device's GPS if it's turned off, with a mechanism to automatically refresh the location when the user returns to the app.
+7. **Vertical Card Carousel:** The UI for payment methods was implemented with a custom, vertically scrollable, stacked card carousel.
 
 ---
 
