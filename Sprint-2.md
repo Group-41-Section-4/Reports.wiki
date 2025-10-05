@@ -85,6 +85,7 @@ The following features were implemented in this sprint, providing a functional c
 5. **Rental Reminder Notifications:** The notification system now actively polls the backend to check if a user has an ongoing rental and creates a reminder to return the umbrella, preventing duplicate notifications for the same rental.
 6. **Robust Location Handling:** The application now properly requests location permissions and prompts the user to enable their device's GPS if it's turned off, with a mechanism to automatically refresh the location when the user returns to the app.
 7. **Vertical Card Carousel:** The UI for payment methods was implemented with a custom, vertically scrollable, stacked card carousel.
+8. **Umbrella Rental Flow (QR & NFC):** The app now supports a fully functional rental process, allowing users to rent umbrellas by scanning a station's QR code or tapping an NFC tag. The system starts the rental session, and updates the backend in real time. Once the rental is active, the UI restricts duplicate rentals and guides the user to the return flow. 
 
 ---
 
