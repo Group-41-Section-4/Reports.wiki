@@ -38,16 +38,29 @@ In our development the efforts in this sprint were guided by a set of business q
 ---
 
 # Architectural Design
+The Sombri-Ya application is built upon a layered architecture designed for modularity, scalability, and maintainability. It separates the client-side presentation logic from the backend business logic and data persistence layers. The following diagrams and explanations detail our key architectural decisions of MVVM.
+
 ### Class diagram
 <img width="1031" height="706" alt="Sombri_ya-Diagrama de Clases drawio" src="https://github.com/user-attachments/assets/26246545-3077-4b27-8542-f96ab162acaf" />
+
+- _**Rationale**_: The class diagram provides a static blueprint of the system's core entities and their relationships. At the center is the User entity, which serves as the primary actor and is linked to key transactional and configuration entities like Rental, Subscription, and PaymentMethod. A Rental is the central transaction, connecting a User with an Umbrella and defining its journey between a start Station and an end Station. This entity-relationship model accurately reflects the business domain, ensuring that our data structure is logical and capable of supporting all required application features. It enforces business rules, such as a user having one active subscription or multiple rental histories.
 
 ### Components diagram
 <img width="1031" height="706" alt="Sombri_ya-Diagrama de Clases drawio" src="https://github.com/user-attachments/assets/0a8c84f5-6c3e-40b9-96dc-0b1e5a1f7036" />
 
+- _**Rationale**_: This diagram illustrates the high-level software components and their dependencies, showcasing the system's modularity. The architecture clearly separates the client-side concerns, managed by the MVVM (Model-View-ViewModel) architectural pattern, from the backend services. On the client, UI components (e.g., UI Home, UI user) are separated from the business logic. A key component is the API REST interface, which acts as a Façade. This pattern provides a simplified, unified entry point to the backend's functionality, hiding the complexity of its internal microservices architecture from the client. The backend itself is composed of distinct logical units for business logic, persistence, and analytics, which in turn communicate with external APIs, effectively encapsulating third-party dependencies.
+
 ### Deployment diagram
 <img width="1191" height="721" alt="Sombri_ya-Digrama de despliegue drawio" src="https://github.com/user-attachments/assets/297af1f8-85a6-4e65-924e-56a6d24e35dc" />
 
+- _**Rationale**_: This diagram visualizes the physical deployment of the system's hardware and software components. The user interacts with the application on a mobile Device (iOS/Android), which serves as the execution environment for the Flutter or Android client. All communication between the client and the backend occurs over HTTPS to ensure data security. The backend application, built with Node.js, is deployed on a Heroku Server, which handles all business logic and API requests. For data persistence, a PostgreSQL database is deployed on a separate, dedicated Heroku Server. This separation of the application server and the database server is a standard industry practice that enhances scalability, security, and maintainability. The diagram also shows that all interactions with external services (Maps API, Weather API, etc.) are managed exclusively by the backend, abstracting these dependencies from the client.
+
 ### General Rationale 
+Our design choices were driven by the need for a scalable, secure, and maintainable system.
+
+- **MVVM Architecture (layers):** The separation of the application into Presentation (UI), Domain (Business Logic), and Data (Services/API) layers is fundamental. This divides the components, allowing changes to be made in one layer without significantly impacting the others. For instance, the UI in home.dart is independent of the data-fetching implementation in stations_service.dart.
+
+- **Service Adapter Pattern:** This pattern is used extensively in the Flutter application (e.g., StationsService, RentalsService). It encapsulates all logic related to network communication with the backend REST API. The UI components are not responsible for making HTTP requests or parsing JSON; they simply call methods on the service adapter, such as getCompletedRentals(). This centralizes data access logic, simplifies UI code, and makes the application easier to test
 --- 
 
 # List of all implemented features
