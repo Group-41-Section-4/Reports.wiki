@@ -34,6 +34,16 @@ In our development the efforts in this sprint were guided by a set of business q
 ---
 
 # Analytics Pipeline
+### 1. Data Source Layer
+Data is created from the mobile application. Each user interaction generates raw data such as umbrella rental and return events, station usage and occupancy, weather conditions and user activity. Another source is the backend (NestJS), like rental, stations, and payments in PostgreSQL. The last source are the external APIs such as Maps (Google) and Weather (OpenWeather).
+### 2. Ingestion and Integration Layer
+This layer reads data from sources and loads it into the processing environment. It is implemented by exposing REST endpoints by the backend for station, rental, and weather data. Then, periodic ingestion scripts export data snapshots, and finally, the integration with Firebase for crash and event logging. With this layer, we are making sure that all data arrives in a consistent format.
+### 3. Storage Layer
+The storage layer is responsible for saving all ingested data in a structured and persistent format to guarantee long-term access. In our app, the main storage component is a PostgreSQL relational database hosted on Heroku, which holds operational data such as rentals, stations, and user records. Additionally, Firebase can be used to store real-time user logs, offering flexibility for event tracking. This layer ensures ACID properties, data integrity, and consistency, enabling smooth transformations in the following stages of the pipeline. 
+### 4. Processing Layer
+Here the data that has been collected from different sources is aggregated, combined, and analyzed to generate valuable insights. The main tools used are Python, with libraries such as _Pandas, NumPy,_ and _Matplotlib_) and SQL queries, which support the analysis of KPIs like the number of rentals per station or the average rental duration. Here we can include machine learning models for predictive analytics, such as demand forecasting based on weather patterns. 
+### 5. Presentation Layer
+Lastly, this layer focuses on delivering insights and visualizing results obtained from the previous stages. Dashboards created in Power BI or Tableau connect directly to the processed dataset to display key metrics such as daily rentals, station occupancy rates, correlations between weather and demands, and average rental durations. Additionally, the system can generate push notifications or alerts when anomalies or trends are detected. With this interactive dashboards and visual reports, the team will be able to make better real-time decisions and montior the performance of the project. 
 
 ---
 
