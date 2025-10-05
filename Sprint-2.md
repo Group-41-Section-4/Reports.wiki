@@ -38,12 +38,12 @@ In our development the efforts in this sprint were guided by a set of business q
 ---
 
 # Architectural Design
-The Sombri-Ya application is built upon a layered architecture designed for modularity, scalability, and maintainability. It separates the client-side presentation logic from the backend business logic and data persistence layers. The following diagrams and explanations detail our key architectural decisions of MVVM.
+The Sombri-Ya application is built upon a layered architecture designed for modularity, scalability, and maintainability. It separates the client-side presentation logic from the backend business logic and data persistence layers. The following diagrams and explanations detail our key architectural decisions of MVVM and Service Adapter, ensuring low coupling and ease of evolution.
 
 ### Class diagram
 <img width="1031" height="706" alt="Sombri_ya-Diagrama de Clases drawio" src="https://github.com/user-attachments/assets/26246545-3077-4b27-8542-f96ab162acaf" />
 
-- _**Rationale:**_ The class diagram provides a static blueprint of the system's core entities and their relationships. At the center is the User entity, which serves as the primary actor and is linked to key transactional and configuration entities like Rental, Subscription, and PaymentMethod. A Rental is the central transaction, connecting a User with an Umbrella and defining its journey between a start Station and an end Station. This entity-relationship model accurately reflects the business domain, ensuring that our data structure is logical and capable of supporting all required application features. It enforces business rules, such as a user having one active subscription or multiple rental histories.
+- _**Rationale:**_ The class diagram provides a static blueprint of the system's core entities and their relationships. At the center is the User entity, which acts as the main actor and is linked to key transactional and configuration entities such as Rental, Subscription, and PaymentMethod. The Rental class represents the central transaction, connecting a User with an Umbrella and defining its journey between a start Station and an end Station. This entity-relationship model accurately reflects the business domain, ensuring that our data structure is logical and capable of supporting all required application features. It enforces business rules, such as a user having one active subscription or multiple rental histories.
 
 ### Components diagram
 <img width="801" height="488" alt="Sombri_ya-Diagrama de Componentes drawio" src="https://github.com/user-attachments/assets/c7afcfbb-3f65-4c9a-82eb-d1e851c81be5" />
