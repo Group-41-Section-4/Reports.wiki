@@ -13,7 +13,6 @@
 - [f) Caching Strategy](#f-caching-strategies)
 - [Acceptance Criteria](#acceptance-criteria)
 - [Rationale](#rationale-why-these-choices)
-- [Implementation Pointers](#implementation-pointers-concise)
 
 ---
 
