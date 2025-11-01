@@ -84,12 +84,4 @@
 - **GET (idempotent):** **SWR** + bounded retries with jitter.
 - **POST/PUT (non-idempotent):** **no auto-retries**, fail fast with clear UX; require explicit user retry on restored network.
 
-flowchart LR
-  A[User Action] --> B{Endpoint Type?}
-  B -->|GET| C[SWR: return cache]
-  C --> D[Background refresh (retry ≤ 2)]
-  D -->|200 or 304| E[Update UI & cache]
-  B -->|POST/PUT| F{Online?}
-  F -->|No| G[Disable CTA + single offline message]
-  F -->|Yes| H[Send once; no auto-retry]
 
