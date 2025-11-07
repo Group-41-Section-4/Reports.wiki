@@ -88,15 +88,13 @@
 | Type | Tech | What we store | Retention |
 |---|---|---|---|
 | **Secure store** | `flutter_secure_storage` | Access token, sensitive toggles | Until logout |
-| **Preferences** | `SharedPreferences` | `weather.code`, `isNight`, onboarding flags | Persistent |
-| **KV / structured cache** | `Hive` (or `drift`) | Stations (`stations:v1`), basic profile | Per-resource TTL |
-| **Asset/Image cache** | `flutter_cache_manager` | Icons, station photos | 7 days (respect ETag/Last-Modified) |
+| **Preferences** | `SharedPreferences` | `weather.code`, `isNight`, onboarding flags, **user.email** (correo del usuario) | Persistent |
 | **Light logs** | Rotating file / `Hive` | Telemetry when upload fails | 24–72h |
 
 **Suggested keys**
 - `cache:weather:<lat>,<lon>` — TTL **10m**
-- `cache:stations:v1` — TTL **5m**, SWR
 - `cache:user:profile:v1` — TTL **24h**, purge on profile update
+- `prefs:user:email`
 - `img:station:<id>` — managed by cache manager with ETag
 
 ---
