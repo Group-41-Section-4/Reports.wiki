@@ -29,21 +29,24 @@
 - **NFC/QR Scaffold**
   - Read flow skeleton for station tags.
 - **Global Theming & ES Localization**
-- **Chatbot: Sombri-ya**
+- **Chatbot: Sombri-Ya**
 - **Pedometer**
 
 ### New / Improved in Sprint 3
-- Forgot/Reset password with deep-links.
+- Forgot/Reset password with deep links.
+- **Connectivity behaviors by feature:** Home map, **NFC** rent/return, and **Notifications panel** with network guards.
+- **Payment Methods LRU (capacity 5):** keeps the most recently used card at the top.
+- **Local DB for rental history:** instant read and **background sync** with backend.
 
 ---
 
 ## b) Business Questions (BQs)
 
-1. **BQ2** – Which feature are the users using more for renting: NFC or QR code? *(Santi C)*
+1. **BQ2** – Which feature do users use more to rent: NFC or QR code? *(Santi C)*
 2. **BQ3** – What is the frequency of booking at the same place? *(Silva)*
-3. **BQ4** – What is the dropout rate of our users? *(“put the button back”) *(Santi T)***
-4. **BQ5** – In which locations do users open the app most frequently to look for an umbrella? *(Juan Diego)*
-5. **BQ6** – What periods of time have the most umbrella loans, and how do they relate to class entry/exit schedules? *(Gaby)*
+3. **BQ4** – What is the dropout rate of our users? *("put the button back") *(Santi T)*
+4. **BQ5** – In which locations do users open the app most often to look for an umbrella? *(Juan Diego)*
+5. **BQ6** – What periods have the most umbrella loans, and how do they relate to class start/end schedules? *(Gaby)*
 
 > *Analytics deliverables:* app event table, Python ingest job, and a small dashboard (Power BI/Superset) covering BQ-2..BQ-6.
 
@@ -55,32 +58,35 @@
 - **Hard-online (no offline queue):** must have Internet; otherwise **blocked**  
   Features: **Login/Logout**, **Rent/Return**, **Forgot/Reset password**, **Credential changes**.  
   *Rationale:* strong consistency with backend (inventory/billing), avoid double-rent or phantom returns.
-- **Soft-online (SWR / graceful degradation):** **Home/Stations**, **Weather card**, **Basic profile**.
+- **Soft-online (SWR / graceful degradation):** **Home/Stations**, **Weather card**, **Basic profile**, **Notifications panel**.
 - **Offline-first (static):** **Icons, images, help texts**.
 
 ### Scenarios & App Behavior
 1. **Cold start with no network**
-   - Show compact **OFFLINE banner**.
-   - **Home:** render **cached stations** (if any) with an “outdated data” badge.
-   - **Weather:** render last cached value; auto-refresh once network returns.
+   - Show **OFFLINE banner**.
+   - **Home:** render **cached stations** with an “Outdated” badge.
+   - **Weather:** render last cached value; auto-refresh when network returns.
+   - **If a session existed:** allow entering Home; hard-online features remain blocked.
 2. **Network drops during a hard-online action**
    - Relevant buttons become **disabled** immediately.
-   - If a submit was in-flight and fails, show a **single** message: “No connection. Try again later.”
-   - **No local queue** is created.
+   - If a submit fails, show **one** message: “No connection. Try again later.”
+   - **No local queues** are created.
 3. **Flapping / unstable network**
-   - **Debounce** connectivity transitions (~1–2s) to prevent UI flicker.
-   - Retries (max 2 with jitter) for **idempotent GETs** (stations, weather).
+   - **Debounce** connectivity transitions (~1–2 s) to prevent UI flicker.
+   - Retries (max 2 with jitter) only for **idempotent GETs**.
 4. **Fresh install / first run**
    - Pre-cache **static assets** and initialize cache keys.
    - Show skeleton/empty states until the first successful fetch.
 
 ### Detection & Propagation
-- `ConnectivityService` (isolate) performs lightweight HTTP probes and emits `ConnectivityStatus`.
-- `ConnectivityCubit` consumes the stream and drives UI guards (banners, disabled actions).
+- **Connectivity Monitor** (isolate): reachability/Wi-Fi + light HTTP probe; **notifies changes** via `Stream<ConnectivityStatus>` (Android can integrate OS network callbacks via **Flow**).
+- **ConnectivityCubit** consumes the stream and **drives** banners, guards, and disabling of actions.
 
-### Per-endpoint Network Policy
-- **GET (idempotent):** **SWR** + bounded retries with jitter.
-- **POST/PUT (non-idempotent):** **no auto-retries**, fail fast with clear UX; require explicit user retry once network is restored.
+### Per-endpoint Network Policy (including newly covered surfaces)
+- **Home map (GET stations):** **SWR** + bounded retries + in-memory LRU (see caching).
+- **NFC rent/return (POST):** **fail-fast**, no automatic retries.
+- **Notifications panel (GET):** **SWR** + light backoff.
+- **POST/PUT non-idempotent:** no auto-retry; manual retry after connectivity is restored.
 
 ---
 
@@ -89,60 +95,46 @@
 | Type | Tech | What we store | Retention |
 |---|---|---|---|
 | **Secure store** | `flutter_secure_storage` | Access token, sensitive toggles | Until logout |
-| **Preferences** | `SharedPreferences` | `weather.code`, `isNight`, onboarding flags, **user.email** (correo del usuario) | Persistent |
+| **Preferences** | `SharedPreferences` | `weather.code`, `isNight`, onboarding flags, **`prefs:user:email`** | Persistent |
+| **KV / objects** | `Hive` / `drift` | **`cache:user:profile:v1`**, **rental history**, cached stations | Per-resource TTL / sync |
 | **Light logs** | Rotating file / `Hive` | Telemetry when upload fails | 24–72h |
+
+**Added details**
+- **User session:** on sign-in, persist user (basic profile and `email`) for **auto-sign-in** and partial offline start.
+- **Rental history (local DB):** instant read; when online, **background sync** with backend and reconciliation.
 
 **Suggested keys**
 - `cache:weather:<lat>,<lon>` — TTL **10m**
 - `cache:user:profile:v1` — TTL **24h**, purge on profile update
 - `prefs:user:email`
 - `img:station:<id>` — managed by cache manager with ETag
+- `local:history:rentals` — table/box with rentals and `synced_at`
 
 ---
 
 ## e) Multi-threading Strategies
 
 ### Goals
-- Keep UI frame time ≤ **16 ms**.
-- Absorb network “flaps” without jank.
+- Keep UI frame time **≤16 ms**.
+- Absorb network flaps without jank.
 - Offload CPU/IO-heavy/background work away from the main isolate.
 
-### Our Isolates (exactly three)
+### Our Isolates (three)
 
 1. **Connectivity Monitor Isolate** *(long-lived)*
-   - **Responsibilities:** lightweight HTTP probe + OS reachability; debounce transitions; emit `online/offline`.
-   - **Triggers:** app start; stays alive while app is in foreground.
-   - **Messaging:** `SendPort` → `Stream<ConnectivityStatus>` consumed by `ConnectivityCubit`.
-   - **Perf targets:** probe ≤ **150 ms**; emit changes at most every **1–2 s** (debounce).
-   - **Failure policy:** exponential backoff on probe errors; never crash the app.
+   - **Does:** HTTP probe + reachability/Wi-Fi, debounce transitions, emits `online/offline`.
+   - **Messaging:** `Stream<ConnectivityStatus>`; optional Android integration with **Flow**.
+   - **Targets:** probe ≤150 ms; emissions at most every 1–2 s (debounce).
 
-2. **App Core Worker Isolate** *(long-lived service worker for background tasks)*
-   - **Responsibilities:** SWR background refresh (stations/weather), ETag validation, small data transforms, telemetry batching/flush, image pre-cache warmup.
-   - **Triggers:** on demand (e.g., `refresh()`), after successful mutations (rent/return → invalidate stations), and periodic maintenance (e.g., every 5–10 min while foreground).
-   - **Messaging:** command pattern (`RefreshStations`, `WarmImages`, `FlushTelemetry`) over `SendPort`; responses via `Stream<CoreWorkerEvent>`.
-   - **Perf targets:** individual job ≤ **2 s**; queue coalescing (merge duplicate refresh commands).
-   - **Failure policy:** per-job timeout (**10 s**); log and surface non-fatal failures to analytics; retry idempotent GETs max **2** with jitter.
+2. **App Core Worker Isolate** *(long-lived service worker)*
+   - **Does:** SWR refresh (stations/weather), ETag validation, light data transforms, **rental history sync**, image pre-cache, telemetry batching.
+   - **Failure policy:** per-job timeout (10 s), retries for idempotent GETs (max 2 + jitter).
 
 3. **Pedometer Isolate** *(sensor aggregation)*
-   - **Responsibilities:** subscribe to step events, aggregate per-window (e.g., 15 s), compute distance estimates, write debounced snapshots to local store.
-   - **Triggers:** user opts-in; active while app foreground (or per OS background constraints).
-   - **Messaging:** periodic `PedometerSnapshot { steps, distance_m, window }` to UI; accepts `Reset`/`Pause`/`Resume`.
-   - **Perf targets:** aggregation loop work ≤ **1 ms**; disk writes ≤ **1/10 s** and debounced.
-   - **Failure policy:** if sensor stream errors, isolate auto-restarts once; otherwise falls back to no-op.
+   - **Does:** subscribe to step events, aggregate per window, write debounced snapshots to local store.
+   - **Concurrency:** **Stream** of snapshots + **async/await** with futures for IO.
 
-> We purposely **do not** parse heavy JSON on the UI isolate. When payloads exceed the threshold (≥ **200 KB** or ≥ **300** items), parsing is executed in the **App Core Worker**.
-
-### Async / Futures / `await` usage (how concurrency is structured)
-- **I/O-bound work:** use `async`/`await`; never block the UI isolate.
-- **CPU-bound work:** send a command to **App Core Worker** or **Pedometer Isolate**.
-- **Fire-and-forget with logging** (e.g., SWR revalidate):
-  ```dart
-  // ignore: unawaited_futures
-  () async {
-    try { await stationsRepo.refresh(); }
-    catch (e, st) { log('revalidate failed', error: e, stackTrace: st); }
-  }();
-
+> **Rule:** heavy JSON (≥200 KB or ≥300 items) is parsed in **App Core Worker**, not on the UI isolate.
 
 ---
 
@@ -151,64 +143,78 @@
 ### Layers & Responsibilities
 | Layer | Tech | Purpose | TTL / Validation |
 |---|---|---|---|
-| **In-memory (UI)** |Flutter ImageCache LRU + precache | Images/icons | Eviction by LRU; warm-up in Splash |
-| **KV persistent** | `Hive` / `drift` | Stations, profile, small lists | Per-resource TTL, ETag-aware |
-| **Preferences** | `SharedPreferences` | Lightweight flags | Persistent |
+| **In-memory (UI)** | **Custom LRU** + Flutter ImageCache | **Nearby stations** and images | LRU; warm-up in Splash |
+| **KV persistent** | `Hive` / `drift` | Stations, profile, small lists, **rental history** | Per-resource TTL, ETag-aware |
+| **Preferences** | `SharedPreferences` | Lightweight flags, **Payment Methods LRU indices/ids** | Persistent |
 | **Secure** | `flutter_secure_storage` | Tokens | Until logout |
 | **Assets/Images** | `flutter_cache_manager` | Icons, station images | 7 days, respect ETag/Last-Modified |
 
 ### Policies by Resource
-- **Weather (GET)**  
-  **Key:** `cache:weather:<lat>,<lon>` · **TTL:** 10 min · **Mode:** serve stale immediately → background revalidate.
-- **Stations (GET)**  
-  **Key:** `cache:stations:v1` · **TTL:** 5 min · **Mode:** SWR + `If-None-Match` with `ETag` (count 304s).
-- **Profile (GET)**  
-  **Key:** `cache:user:profile:v1` · **TTL:** 24 h · **Invalidation:** purge after profile update.
-- **Images/Assets**  
-  Managed by cache manager · **TTL:** 7 days · Respect `ETag`/`Last-Modified`; pre-cache critical icons.
+- **Stations (GET)**
+  - **In-memory LRU of stations within 100 meters** of the user; when requesting stations, check LRU first.
+  - If not in LRU → hit backend, **store** in LRU and in KV (`cache:stations:v1`), then respond.
+  - **KV TTL:** 5 min · **Mode:** SWR + `If-None-Match` (count 304s).
+- **Weather (GET)**
+  - **Key:** `cache:weather:<lat>,<lon>` · **TTL:** 10 min · serve stale immediately and revalidate in background.
+- **Profile (GET)**
+  - **Key:** `cache:user:profile:v1` · **TTL:** 24 h · purge after profile update.
+- **Payment Methods (LRU 5)**
+  - LRU with **5 slots**, keeping the **most recently used** card at the top; persist ids/aliases in `SharedPreferences` for fast boot.
+- **Images/Assets**
+  - Cache manager · TTL 7 days · respect `ETag`/`Last-Modified`.
 
 ### Invalidation & Coherency
-- **After rent/return success:** invalidate `cache:stations:v1` and refetch.
-- **After login/logout:** clear `cache:user:*` and user-scoped caches; clear tokens.
+- **After rent/return success:** invalidate `cache:stations:v1` and refetch; update in-memory LRU.
+- **After login/logout:** clear `cache:user:*` and tokens; keep Payment LRU only if user-scoped.
 - **After profile update:** purge `cache:user:profile:v1` and refetch.
-- **After app version change:** bump namespace (e.g., `cache:stations:v2`) to avoid stale schema.
+- **After app version change:** bump namespace (e.g., `cache:stations:v2`) to avoid stale schemas.
 
 ### Instrumentation (feeds BQs)
-Emit counters/timers per resource:
-- `cache_hit`, `cache_miss`, `stale_served`
-- `etag_304`, `retry_attempt`
-- `offline_abort`
-- `ttfc_ms` (time to first content), `revalidate_ms`
+- Metrics: `cache_hit`, `cache_miss`, `stale_served`, `etag_304`, `retry_attempt`, `offline_abort`, `ttfc_ms`, `revalidate_ms`.
+- NFC vs QR: events `rental_started { authType: NFC|QR }`, `rental_completed`.
 
 ### Edge Cases & Fallbacks
-- Expired but **no network** → serve last cache with “Outdated” badge.
+- Expired **and** no network → serve last cache with “Outdated” badge.
 - Poisoned cache (parse error) → delete key and retry once.
-- Large payloads → chunked writes to Hive to avoid frame drops.
+- Large payloads → chunked writes to Hive.
 
 ---
 
 ## Acceptance Criteria
-- **Offline**
-  - “Sign in” button disabled; only **one** offline snackbar within 8–10s window.
-  - “Forgot password?” / “No account?” links non-tappable and muted.
-  - Home shows cached stations (if present) with an “Outdated data” badge.
-- **Unstable network**
-  - Rapid offline→online→offline (<1.5s) does **not** flicker the banner.
-- **SWR**
-  - Home renders cached stations in <150 ms and revalidates in background.
-- **Caching**
-  - Weather limited to ≤1 request/10 min per location unless user forces refresh.
-  - Image requests respect ETag; 304s are counted.
-- **Observability**
-  - `cache_hit/miss`, `offline_abort`, `retry_attempts` events recorded.
+
+**Offline**
+- “Sign in” **disabled** without network; only **one** offline snackbar within an 8–10 s window.
+- If the user had a prior session, they can open Home; hard-online features remain blocked.
+- Home shows cached stations with an “Outdated” badge.
+
+**Connectivity**
+- Banner does **not flicker** on offline→online→offline transitions <1.5 s.
+- **Home map** uses SWR + LRU and renders in <150 ms from cache.
+- **NFC rent/return** fails fast without network and does not auto-retry.
+- **Notifications panel** degrades via SWR with light backoff.
+
+**Caching**
+- Stations LRU keeps only **within 100 m** and respects capacity.
+- **Payment Methods LRU** has **5 entries** and MRU at position 1.
+- Weather ≤1 request/10 min per location; images respect ETag (count 304s).
+
+**Local Storage**
+- Session persists user/email for auto-sign-in; local rental history is visible offline and synced in background.
+
+**Observability**
+- `cache_hit/miss`, `offline_abort`, `retry_attempts` events captured and queryable.
 
 ---
 
 ## Rationale (Why These Choices)
-- **No offline queue for rent/return:** inventory and billing require **strong consistency**; local queues risk double-rent or phantom returns.
-- **SWR for stations/weather:** acceptable **eventual consistency** with fast time-to-first-content improves perceived performance.
-- **Connectivity isolate + debounce:** reduces UI churn and avoids jank during network flaps.
-- **ETag-aware caches:** reduce bandwidth and enable evidence-based TTL tuning for future iterations.
+- **No queues for rent/return:** inventory and billing require **strong consistency**.
+- **SWR + spatial LRU for stations:** better **TTFC** and spatial relevance; lower bandwidth.
+- **Payment LRU:** reduces checkout friction by surfacing the **most used** card first.
+- **Local DB for history:** instant offline UX followed by **eventual consistency** through sync.
+- **Connectivity isolate with debounce:** less visual churn and lower jank during flaps.
+- **ETag + metrics:** data savings and a foundation for future **TTL tuning**.
+
+---
 
 ## Video
 [Video](https://youtu.be/dgkqAUqhuIg)
