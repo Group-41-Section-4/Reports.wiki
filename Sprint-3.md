@@ -208,3 +208,6 @@ Emit counters/timers per resource:
 - **SWR for stations/weather:** acceptable **eventual consistency** with fast time-to-first-content improves perceived performance.
 - **Connectivity isolate + debounce:** reduces UI churn and avoids jank during network flaps.
 - **ETag-aware caches:** reduce bandwidth and enable evidence-based TTL tuning for future iterations.
+
+## Video
+[Video](https://youtu.be/dgkqAUqhuIg)
