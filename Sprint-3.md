@@ -150,7 +150,7 @@
 ### Layers & Responsibilities
 | Layer | Tech | Purpose | TTL / Validation |
 |---|---|---|---|
-| **In-memory** | Maps/Providers | Hot objects for the current session | Evicted on app kill |
+| **In-memory (UI)** |Flutter ImageCache LRU + precache | Images/icons | Eviction by LRU; warm-up in Splash |
 | **KV persistent** | `Hive` / `drift` | Stations, profile, small lists | Per-resource TTL, ETag-aware |
 | **Preferences** | `SharedPreferences` | Lightweight flags | Persistent |
 | **Secure** | `flutter_secure_storage` | Tokens | Until logout |
