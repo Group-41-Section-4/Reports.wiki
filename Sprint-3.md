@@ -13,7 +13,7 @@
 - [f) Caching Strategy](#f-caching-strategies)
 - [Acceptance Criteria](#acceptance-criteria)
 - [Rationale](#rationale-why-these-choices)
-- [Video]
+- [Video](#video)
 
 ---
 
