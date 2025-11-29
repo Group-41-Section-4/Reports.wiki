@@ -38,11 +38,11 @@ For Sprint 4 we defined a new set of Business Questions that focus on understand
 
 BQ3 (type 4) explores at what times the application is used the most, helping us identify peak periods and potential bottlenecks. BQ4 (type 4) investigates which stations are most frequently accessed during a normal campus day, which can inform station placement, inventory sizing and prioritization of improvements. Finally, BQ5 (type 5) looks at how umbrella rental spikes correlate with class start and end times, tying usage directly to the academic schedule. Together, these questions feed into the analytics pipeline and dashboards, where they can be monitored and refined over time.
 
-1. **BQ1** – How does the average number of daily steps relate to weekly umbrella usage patterns. (Type 4)  
-2. **BQ2** – Which stations produce the highest volume of problematic rentals or help-desk requests. (Type 5)  
-3. **BQ3** – At what times is the application used the most. (Type 4)  
-4. **BQ4** – What stations are most frequently accessed throughout a normal campus day. (Type 4)  
-5. **BQ5** – How do umbrella rental spikes correlate with class start/end times. (Type 5)  
+1. **BQ1** – How does the average number of daily steps relate to weekly umbrella usage patterns? (Type 4)  
+2. **BQ2** – Which stations produce the highest volume of problematic rentals or help-desk requests? (Type 5)  
+3. **BQ3** – At what times is the application used the most? (Type 4)  
+4. **BQ4** – What stations are most frequently accessed throughout a normal campus day? (Type 4)  
+5. **BQ5** – During what times and days of the week do umbrellas get most congested at certain stations? (Type 5)  
 
 ---
 
