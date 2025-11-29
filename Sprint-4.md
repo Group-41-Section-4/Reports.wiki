@@ -1,7 +1,4 @@
 # Sprint 4 — New Features, Optimizations, Local Storage, Multithreading, Caching and T&C (Sombri-Ya)
-
-> **Goal:** Implement new features, micro-optimization strategies, performance profiling, Business Questions (BQs), and full strategies for caching, local storage, multithreading, and eventual connectivity. Add new views required for this sprint, including the Terms & Conditions module.
-
 ---
 
 ## Table of Contents
