@@ -64,11 +64,11 @@
 
 ## b) Business Questions (BQs)
 
-1. **BQ1** – How does the average number of daily steps relate to weekly umbrella usage patterns.
-2. **BQ2** – Which stations produce the highest volume of problematic rentals or help-desk requests.
-3. **BQ3** – At what times is the application used the most.
-4. **BQ4** – What stations are most frequently accessed throughout a normal campus day.
-5. **BQ5** – How do umbrella rental spikes correlate with class start/end times.
+1. **BQ1** – How does the average number of daily steps relate to weekly umbrella usage patterns. (Type 4)
+2. **BQ2** – Which stations produce the highest volume of problematic rentals or help-desk requests. (Type 5)
+3. **BQ3** – At what times is the application used the most. (Type 4)
+4. **BQ4** – What stations are most frequently accessed throughout a normal campus day. (Type 4)
+5. **BQ5** – How do umbrella rental spikes correlate with class start/end times. (Type 5)
 
 *Processing and data ingestion occur through the analytics pipeline, enabling dashboards for answering these questions.*
 
