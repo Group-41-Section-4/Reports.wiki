@@ -2,16 +2,16 @@
 
 ## Table of Contents
 
-a) Feature List
-b) Business Questions (BQs)
-c) Micro-Optimization Strategies
-d) Eventual Connectivity Strategy
-e) Local Storage Strategy
-f) Multithreading Strategy
-g) Caching Strategy
-h) Implemented Views
-i) Rationale
-j) Video
+* a) Feature List
+* b) Business Questions (BQs)
+* c) Micro-Optimization Strategies
+* d) Eventual Connectivity Strategy
+* e) Local Storage Strategy
+* f) Multithreading Strategy
+* g) Caching Strategy
+* h) Implemented Views
+* i) Rationale
+* j) Video
 
 ---
 
