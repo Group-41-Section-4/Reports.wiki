@@ -105,6 +105,8 @@
 * Chatbot interactions became smoother after isolating message processing.
 * Report form became responsive even with large images.
 
+[Sprint‐4-micro‐optimization-kotlin](Sprint‐4-micro‐optimization-kotlin)
+
 ---
 
 ## d) Eventual Connectivity Strategy
