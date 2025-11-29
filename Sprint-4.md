@@ -2,16 +2,16 @@
 
 ## Table of Contents
 
-* [[a) Feature List](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#a-feature-list)](#a-feature-list)
-* [[b) Business Questions (BQs)](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#b-business-questions-bqs)](#b-business-questions-bqs)
-* [[c) Micro-Optimization Strategies](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#c-micro-optimization-strategies)](#c-micro-optimization-strategies)
-* [[d) Eventual Connectivity Strategy](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#d-eventual-connectivity-strategy)](#d-eventual-connectivity-strategy)
-* [[e) Local Storage Strategy](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#e-local-storage-strategy)](#e-local-storage-strategy)
-* [[f) Multithreading Strategy](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#f-multithreading-strategy)](#f-multithreading-strategy)
-* [[g) Caching Strategy](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#g-caching-strategy)](#g-caching-strategy)
-* [[h) Implemented Views](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#h-implemented-views)](#h-implemented-views)
-* [[Rationale](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#rationale)](#rationale)
-* [[Video](https://chatgpt.com/c/692aaa24-6558-8330-96dc-b14c50566080#video)](#video)
+* a) Feature List
+* b) Business Questions (BQs)
+* c) Micro-Optimization Strategies
+* d) Eventual Connectivity Strategy
+* e) Local Storage Strategy
+* f) Multithreading Strategy
+* g) Caching Strategy
+* h) Implemented Views
+* i) Rationale
+* j) Video
 
 ---
 
