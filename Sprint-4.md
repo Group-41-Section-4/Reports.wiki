@@ -1,5 +1,4 @@
 # Sprint 4 — New Features, Optimizations, Local Storage, Multithreading, Caching and T&C (Sombri-Ya)
----
 
 ## Table of Contents
 
