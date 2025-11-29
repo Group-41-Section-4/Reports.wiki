@@ -29,3 +29,30 @@ This view is the most synthetic: it shows the total compressed size of the relea
 
 ## Micro-optimization opportunities
 Based on these measurements, we identified several micro-optimization opportunities. At runtime, the main risk is not a current performance bug but unnecessary work during rebuilds of complex screens (for example, the rental detail and map views). This can be mitigated by further isolating widgets that depend on changing BLoC state, using `const` constructors where possible, and ensuring that expensive operations such as JSON parsing, image decoding or local-database queries are either cached or moved off the UI thread. Regarding binary size, the data from DevTools suggests three concrete actions: enabling ABI splits or app bundles so users download only the native libraries required for their device; auditing heavy plugins (maps, ML Kit, local SQL) to confirm that all of them are strictly necessary and configured with minimal models; and reducing the footprint of static assets by compressing images, converting suitable PNGs to WebP or vectors, and removing unused resources.
+
+### Profiling comparison (before vs. after micro-optimizations)
+
+We ran performance profiling in two stages. First, we used **Android Studio Profiler** in *profile* mode (`flutter run --profile`) to capture CPU, GPU and memory behaviour while performing critical flows such as login and starting a rental. Afterwards, we used **Flutter DevTools** to inspect the same runs in more detail (CPU flame charts, Dart/Flutter library breakdown and FPS timelines).
+
+Across both rounds, the CPU flame charts show a very similar pattern: short blue samples spread across the timeline, with a denser cluster during navigation and rent/login actions. Most of the time is still spent inside the Flutter frame pipeline (`_drawFrame`, `SchedulerBinding.handleDrawFrame`, `WidgetsBinding.drawFrame`, `BuildOwner.buildScope`, `PipelineOwner.flushPaint` and painting methods). On the Dart side, the hot path continues to be the microtask loop (`_startMicrotaskLoop`, `_microtaskLoop`) and futures completing JSON / map work and callbacks. There is no new, isolated long-running function dominating the profile.
+
+The FPS chart with the Impeller engine also maintains the same behaviour as before: a group of red bars (jank) appears around the moment of heavy UI transitions (e.g., navigating into the rental flow), while the rest of the timeline is composed of blue bars at or near 60 FPS. Memory usage remains stable across the session and does not show a continuous upward trend, which suggests the absence of evident leaks during normal interaction.
+
+In summary, the “before vs. after” profiling confirms that performance issues are localized to short spikes during navigation and screen updates, and that there is no new bottleneck introduced by recent changes. The app is mostly bound by normal Flutter rendering and asynchronous work on the main isolate rather than by a single pathological function.
+
+### Micro-optimization strategy: dead code and unused assets
+
+Given that the profiler did not reveal a single dominant hotspot, our main micro-optimization during this sprint was **reducing binary bloat** rather than aggressively refactoring runtime logic. We relied on the **APK size analysis** (Android Studio / `apk-code-size-analysis` in DevTools) to understand where our 42 MB release build was being spent: native libraries (`arm64-v8a`, `x86_64`, `armeabi-v7a`), Flutter/Dart code, third-party packages and the `assets/` + `res/` trees.
+
+From this analysis, we focused on:
+
+- **Removing dead code paths** that were no longer reachable after design changes (e.g., experimental flows that had been replaced, old widgets that were not part of the final navigation graph, or legacy helpers kept only for debugging).
+- **Deleting unused assets** (icons, images and other resources that were not referenced from the current UI), which directly reduces the `flutter_assets` and `res/` sections of the APK.
+- **Cleaning up configuration and glue code** around features that the team decided not to ship in this release, to avoid keeping dormant logic that still needs to be compiled and linked.
+
+These changes do not drastically alter the CPU flame charts, but they have two important effects for the app:
+
+1. **Smaller APK / install size**, which improves the perceived quality of the app for users with limited storage and reduces download time.
+2. **Potentially faster startup and asset loading**, because the runtime has fewer assets to index and less bytecode to load and JIT/AOT-map.
+
+Overall, our micro-optimization work in this sprint was oriented towards making Sombri-Ya leaner by eliminating code and assets that did not contribute to the current feature set, rather than chasing micro-optimizations inside the core Flutter rendering pipeline.
