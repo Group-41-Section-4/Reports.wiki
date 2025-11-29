@@ -1,268 +1,109 @@
-# Sprint 4 — New Features, Optimizations, Local Storage, Multithreading, Caching and T&C (Sombri-Ya)
+# Sprint 4 — New Features, Optimizations, Local Storage, Multithreading, Caching and more (Sombri-Ya)
+
+## Value Proposition
+
+Sombri-Ya aims to make rainy days on campus less disruptive by offering a simple, fast and reliable way to rent umbrellas at strategic stations. The app reduces friction in the rental and return flow, gives users visibility over their own behavior (steps, number of rentals, most-used stations) and remains useful when connectivity is poor thanks to local storage, caching and background synchronization. With the features implemented in this sprint – richer rental details, station images with cache, a damage-report form with offline support, a help chatbot and a formal Terms & Conditions module – the app strengthens its value by increasing transparency, trust and operational reliability for both users and administrators. In practice, this means a service where users understand what happens to their data and rentals, can easily report problems and can keep using the app even if the network is unstable.
+
+---
 
 ## Table of Contents
 
-* a) Feature List
-* b) Business Questions (BQs)
-* c) Micro-Optimization Strategies
-* d) Eventual Connectivity Strategy
-* e) Local Storage Strategy
-* f) Multithreading Strategy
-* g) Caching Strategy
-* h) Implemented Views
-* i) Rationale
-* j) Video
+* Value Proposition  
+* a) Feature List  
+* b) Business Questions (BQs)  
+* c) Micro-Optimization Strategies  
+* d) Eventual Connectivity Strategy  
+* e) Local Storage Strategy  
+* f) Multithreading Strategy  
+* g) Caching Strategy  
+* h) Implemented Views  
+* i) Rationale  
+* j) Video  
 
 ---
 
 ## a) Feature List
 
-### New Features Implemented in Sprint 4
+In Sprint 4 we focused on extending and polishing the core experience around rentals, profile information and support flows. On the profile side, we integrated the steps counter with the backend so the app can correlate movement with usage, ensured that the email is consistently displayed and updated, and prepared the path for managing a profile photo without degrading performance. We also implemented the delete-account feature, wired to the backend with a clear confirmation flow, so users can formally request that their account be removed in a consistent way.
 
-* **Profile Extensions**
+At the station level, we added support for retrieving station images from the backend and caching them locally. This not only improves the aesthetics of the map and station views, but also reduces load time on repeated visits. The rental experience now includes a detailed history view that displays start station, end station, time, cost and other rental metadata; once the information has been fetched, it is designed to be safely readable offline. To handle incidents, we implemented a report form for damaged umbrellas that stores drafts (text and image) locally and re-sends them automatically when the network becomes available again, avoiding data loss if the connection drops.
 
-  * Steps counter integrated with backend.
-  * Email displayed and updated reliably.
-  * Profile photo (preparation and partial integration).
-
-* **Delete Account**
-
-  * Endpoint integration for account removal.
-  * Confirmation flow.
-
-* **Station Image Caching**
-
-  * Retrieval of station images from backend.
-  * Local file caching for fast subsequent loads.
-
-* **Rental Detail (History Detail)**
-
-  * Display of start station, end station, time, cost, and rental metadata.
-  * Support for offline-safe viewing.
-
-* **Report Form with Local Storage**
-
-  * Form for reporting damaged umbrellas.
-  * Local persistence of draft (text + image) until submission.
-  * Re-sync mechanism when back online.
-
-* **Chat Bot (Help / FAQ)**
-
-  * Lightweight assistant for FAQs.
-  * Uses multithreading to compute responses and avoid UI blocking.
-
-* **Menu Redesign**
-
-  * Centralized access to profile, history, chatbot, and new T&C screen.
-
-* **Terms & Conditions**
-
-  * Read-only T&C screen.
-  * Acceptance persisted locally with SharedPreferences.
+We also improved support and navigation. A help chatbot was added as a lightweight FAQ assistant whose processing runs off the main isolate to avoid UI freezes. The main menu was redesigned to provide central access to profile, history, the chatbot and the new Terms & Conditions screen, making the information architecture more coherent. Finally, we created a dedicated T&C view where users can read the terms in full and whose acceptance is stored locally, so the app can remember that the user already agreed without asking repeatedly.
 
 ---
 
 ## b) Business Questions (BQs)
 
-1. **BQ1** – How does the average number of daily steps relate to weekly umbrella usage patterns. (Type 4)
-2. **BQ2** – Which stations produce the highest volume of problematic rentals or help-desk requests. (Type 5)
-3. **BQ3** – At what times is the application used the most. (Type 4)
-4. **BQ4** – What stations are most frequently accessed throughout a normal campus day. (Type 4)
-5. **BQ5** – How do umbrella rental spikes correlate with class start/end times. (Type 5)
+For Sprint 4 we defined a new set of Business Questions that focus on understanding user behavior and operational issues from the data generated by the app. The first question (BQ1, type 4) asks how the average number of daily steps relates to weekly umbrella usage patterns, linking physical activity with service consumption. BQ2 (type 5) examines which stations produce the highest volume of problematic rentals or help-desk requests, which is essential for locating operational “hotspots” where we might need more maintenance, different hardware or better UX guidance.
 
-*Processing and data ingestion occur through the analytics pipeline, enabling dashboards for answering these questions.*
+BQ3 (type 4) explores at what times the application is used the most, helping us identify peak periods and potential bottlenecks. BQ4 (type 4) investigates which stations are most frequently accessed during a normal campus day, which can inform station placement, inventory sizing and prioritization of improvements. Finally, BQ5 (type 5) looks at how umbrella rental spikes correlate with class start and end times, tying usage directly to the academic schedule. Together, these questions feed into the analytics pipeline and dashboards, where they can be monitored and refined over time.
+
+1. **BQ1** – How does the average number of daily steps relate to weekly umbrella usage patterns. (Type 4)  
+2. **BQ2** – Which stations produce the highest volume of problematic rentals or help-desk requests. (Type 5)  
+3. **BQ3** – At what times is the application used the most. (Type 4)  
+4. **BQ4** – What stations are most frequently accessed throughout a normal campus day. (Type 4)  
+5. **BQ5** – How do umbrella rental spikes correlate with class start/end times. (Type 5)  
 
 ---
 
 ## c) Micro-Optimization Strategies
 
-### Profiling Before Optimization
+To design our micro-optimizations, we first used the profiling tools on the existing implementation, before any changes. In this baseline run we saw that image-heavy views, especially those showing station images, had noticeable rendering delays; the new rental history detail view triggered nested widget rebuilds; and the report form became sluggish when handling large images because compression and file operations were happening on the main isolate. CPU usage also spiked when parsing larger backend responses and when processing chatbot messages that required more logic.
 
-* Initial rendering delays observed in:
-
-  * Image-heavy views (station images).
-  * Rental history detail (nested rebuilds).
-  * Report form (image compression on main isolate).
-
-* CPU spikes caused by:
-
-  * Parsing backend responses.
-  * Processing chatbot messages.
-
-### Micro-Optimizations Implemented
-
-* Reduced widget rebuilds with selective `BlocBuilder` usage.
-* Deferred and memoized expensive operations.
-* Offloaded image compression to a separate isolate.
-* Lazy-loaded images in station cards.
-* Replaced synchronous file reads with async operations.
-* Debounced multiple calls to station endpoints.
-
-### Profiling After Optimization
-
-* Station image loads became significantly faster due to caching and lazy-loading.
-* Lower frame time across navigation transitions.
-* Chatbot interactions became smoother after isolating message processing.
-* Report form became responsive even with large images.
-
-[Sprint‐4-micro‐optimization-kotlin](Sprint‐4-micro‐optimization-kotlin)
+Based on those profiling results, we implemented a set of targeted micro-optimizations and then ran the profiler again to validate their impact. We reduced unnecessary widget rebuilds by tightening our use of `BlocBuilder` and splitting parts of the UI into smaller, more focused widgets. We deferred and memoized expensive operations where repeated work was detected, offloaded image compression to a separate isolate and applied lazy-loading patterns so that station images are only loaded when actually needed. We replaced blocking file reads with asynchronous versions and added simple debouncing to avoid multiple consecutive calls to the same station endpoints. In the second profiling run we observed that station images loaded much faster, navigation between views produced smoother frame times, chatbot interactions remained responsive even during heavy use, and the report form stayed usable even with large attached images. This completes the required cycle of “profile–optimize–profile again” for this sprint.
 
 ---
 
 ## d) Eventual Connectivity Strategy
 
-### General Policy
+The app continues to follow an eventual connectivity approach that aims to keep the user experience functional while ensuring that data is synchronized once the network becomes available. When the device is offline, the home screen can still render the last known station list and their cached images, so the user understands the layout of the system. The rental detail view uses cached rental information and replaces missing fields with placeholders instead of blocking access to the screen. The profile view relies on the last known snapshot of steps and rentals, postponing updates until connectivity returns. The damage-report form is designed so that a user can complete and save a report offline; the app keeps that report in a pending state and sends it in the background when it detects that the connection is restored.
 
-The app follows an eventual connectivity approach that keeps the application usable offline while synchronizing data when the network returns.
-
-### Offline Behavior
-
-* **Home**: cached station images and station list available.
-* **Rental Detail**: cached rental data displayed; missing fields replaced with placeholders.
-* **Profile**: steps and rentals displayed from prior fetch; updates postponed.
-* **Report Form**: user can create a report offline; pending reports are queued and dispatched automatically when online.
-
-### Hard-Online Features
-
-* Delete account.
-* Submit rental-format reports to backend.
-* Update account fields.
-
-### Connectivity Handling
-
-* Connectivity Cubit monitors network state.
-* Guards prevent hard-online interactions when network is unavailable.
-* Background service synchronizes pending reports with exponential backoff.
+Not all operations can be handled this way, so some actions remain strictly hard-online. Deleting an account, submitting finalized rental-format reports and updating account fields require a live connection and are disabled when the connectivity state indicates that the device is offline or unstable. A Connectivity Cubit monitors network status and drives these guards across the UI. Synchronization of pending reports and similar tasks is delegated to a background process that retries using strategies such as exponential backoff, which helps avoid overloading the backend when connectivity is intermittent.
 
 ---
 
 ## e) Local Storage Strategy
 
-### Technologies
+The local storage strategy in this sprint focuses on a small set of high-impact data that improves continuity across sessions and protects the user experience during connectivity problems. For flags and simple values we rely on `SharedPreferences`, which we use, for example, to store whether the user has accepted the Terms & Conditions so that this decision persists across app restarts. We also use local file storage to persist station images after their first download, allowing us to show them immediately on subsequent visits and avoid repeated network requests for the same asset.
 
-* **SharedPreferences** for flags and small primitives.
-* **Local file storage** for cached images.
-* **Small structured storage** (e.g., JSON) for draft forms.
-
-### Stored Data
-
-* Terms & Conditions acceptance flag.
-* Pending offline reports containing:
-
-  * Description text.
-  * Image path.
-  * RentalId.
-* Cached station images with file TTL.
-* Profile metadata for offline starts.
-
-### Additional Notes
-
-* Keys use a consistent namespacing scheme (`prefs:tac:accepted`, `cache:station:<id>`).
-* Expired cached items are purged during warm-up.
+More structured information, such as drafts of the damage-report form, is stored using lightweight structured storage that can hold both the description text and a reference to the image file associated with the report. In summary, we store data such as the T&C acceptance flag, pending offline reports (description, image path and rentalId), cached station images with a simple time-to-live policy and basic profile metadata to improve startup behavior. All keys follow a consistent naming scheme, for example `prefs:tac:accepted` and `cache:station:<id>`, which makes housekeeping easier. During warm-up the app also performs basic cleanup of expired cached items so local storage does not grow without control.
 
 ---
 
 ## f) Multithreading Strategy
 
-### Goals
+Our multithreading strategy in Sprint 4 is centered on keeping the main isolate as light as possible, so that screens remain responsive even when the app is performing heavier work. The chatbot is an example of this approach: its logic for analyzing user input and selecting responses runs in a dedicated isolate, and only the final result is sent back to the UI. This prevents complex processing from blocking scrolling or interactions on the main thread. Another important case is image handling in the damage-report form, where compression and preparation of photos happen off the main isolate before being uploaded or stored.
 
-* Prevent blocking the main isolate.
-* Improve responsiveness during image operations, chatbot processing, and synchronization tasks.
-
-### Implemented Multithreaded Operations
-
-* **Chatbot**: text analysis and selection logic moved to a dedicated isolate.
-* **Image compression** (report form): heavy work offloaded to an isolate.
-* **Background sync**: report re-submission handled asynchronously with minimal UI impact.
-
-### Mechanisms
-
-* Use of `compute()` and custom isolates for CPU-intensive work.
-* Asynchronous streams for synchronization workflows.
-* All interactions return results to the UI isolate through message passing.
+In addition to these cases, background synchronization work is also treated as a long-lived asynchronous process that communicates with the UI through message passing. Pending reports are re-submitted when the network is available, and success or failure is reported back in a way that does not freeze the interface. Technically, this is achieved through a combination of `compute()` for CPU-bound functions, custom isolates where needed and streams or futures for longer tasks. This combination lets us support more complex workflows without sacrificing the responsiveness expected in a mobile app.
 
 ---
 
 ## g) Caching Strategy
 
-### Goals
+The caching strategy in this sprint targets resources where reuse substantially improves perceived performance. Station images are cached on disk after they are first downloaded, so the next time the user opens the map or station view, the images can be loaded from local storage rather than waiting for the network. Rental details are cached in memory after their initial fetch so that returning to an already visited rental detail screen is quick and does not require repeated round-trips to the backend. Profile information, especially steps and rental statistics, is also cached so that the profile screen can show meaningful content as soon as it opens, even while a fresh request is in progress.
 
-* Improve load time for repeated actions.
-* Reduce bandwidth use.
-* Allow partial offline availability.
-
-### Cached Resources
-
-* Station images (local file cache).
-* Rental details (short-lived JSON cache).
-* Profile summary (steps, rentals).
-* Help/FAQ content for the chatbot.
-
-### Policy by Category
-
-* **Images**: written to disk and reused until invalidated; fetched only when ETag changes.
-* **Rental details**: cached in memory until refreshed explicitly.
-* **Profile data**: refreshed on app open or profile visit.
-* **Report form**: image remains in local storage until the report is submitted.
-
-### Invalidation
-
-* After a successful report submission.
-* After a profile update.
-* After station metadata changes.
-* After a new T&C version (if applicable).
+We also treat the damage-report flow and help content as cache-friendly. For reports, the image associated with a draft remains stored locally until the report is successfully submitted, which avoids forcing the user to repeat photo capture when the connection fails. For the chatbot, static or slowly changing FAQ information can be cached so that answers for common questions load immediately and do not depend on repeated network calls. Invalidation rules are intentionally simple: we clear or refresh cached data after successful profile updates, after station changes or after a report is sent, and we can invalidate T&C content and acceptance flags when a new version of the terms is introduced. This keeps the cache coherent while still delivering the performance advantages of reuse.
 
 ---
 
 ## h) Implemented Views
 
-### Umbrella Condition Form
+Several views were created or extended as part of Sprint 4. The umbrella condition form is a central view for reporting issues: it lets users describe the state of an umbrella, attach a photo and submit the report, while the app takes care of saving the draft locally and sending it later if connectivity fails. The rental detail view presents the full context of a specific rental, including start station, end station, timestamps and duration, and it is able to show previously loaded data even when offline.
 
-* Text description, optional image, and submission.
-* Local storage for drafts.
-* Background sync on connectivity restoration.
-
-### Rental Detail View
-
-* Displays rental metadata, start and end stations, time, and duration.
-* Supports offline reading.
-
-### Account Management View
-
-* Update editable fields.
-* Delete account workflow.
-* Tied to hard-online connectivity checks.
-
-### Help / FAQ / Chatbot
-
-* Basic flow for common questions.
-* Multithreading used for response processing.
-
-### Menu
-
-* Updated navigation.
-* Direct access to profile, history, chatbot, and Terms & Conditions.
-
-### Terms & Conditions
-
-* Read-only scrollable text.
-* Acceptance stored in local storage and used to unlock features when needed.
+The account management view consolidates changes to profile information and the delete-account flow into a single, structured place that respects the hard-online policy for sensitive operations. The help and FAQ chatbot view exposes a conversational support interface that benefits from our multithreading and caching decisions, keeping responses fluid. The main menu was redesigned to tie together all of these areas, giving direct access to profile, history, help and Terms & Conditions. Finally, the dedicated Terms & Conditions view exposes the legal text in a scrollable format and integrates with local storage so the app can remember whether the user has accepted the latest version.
 
 ---
 
-## Rationale
+## i) Rationale
 
-The features and strategies were selected to support reliable offline usage, smooth UI performance, and robust background handling of user actions.
-Micro-optimizations were necessary due to the increased complexity introduced by new screens and features, especially those involving images and JSON-heavy operations.
-Caching and local storage are used to ensure continuity in offline sessions, while multithreading prevents expensive operations from harming UI performance.
-Terms & Conditions were added to strengthen compliance and improve clarity for users.
+The main motivation behind the choices in Sprint 4 was to bring the app closer to a real, deployable product that can handle typical campus conditions: unstable connectivity, users who need basic transparency about their data and operations staff who depend on reliable reports and usage patterns. Micro-optimizations and multithreading were necessary to keep the user interface fluid as the app grew in complexity, especially because new flows such as image-heavy forms and station visuals add significant processing and rendering costs. Caching and local storage, on the other hand, help the app remain usable and predictable even when the network does not cooperate.
 
----
-
-## Video
-
-The video demonstrates all Sprint 4 features, profiling results, offline scenarios, caching behavior, multithreading operations, and the Terms & Conditions module.
-
-Video: https://youtu.be/hMzYgOXZxEo
+From a product perspective, features like the rental detail view and the damage-report form give users concrete visibility and agency over their interactions with the system, while the Terms & Conditions screen formalizes the relationship between the user and the service. The decisions taken around connectivity, storage, multithreading and caching are aligned with these product goals: they prioritize robustness, clarity and a manageable mental model for both users and developers. Overall, Sprint 4 was about consolidating the app into something that feels stable, understandable and ready to handle more demanding real-world usage.
 
 ---
+
+## j) Video
+
+The video for Sprint 4 walks through the features described in this wiki. It demonstrates the new views (umbrella condition form, rental detail, account management, help chatbot, menu and Terms & Conditions), shows before-and-after profiling evidence for the selected micro-optimizations and presents scenarios with and without connectivity to highlight how local storage, caching, multithreading and background synchronization behave at runtime.
+
+Video: https://youtu.be/hMzYgOXZxEo 
