@@ -88,9 +88,35 @@ We also treat the damage-report flow and help content as cache-friendly. For rep
 
 ## h) Implemented Views
 
-Several views were created or extended as part of Sprint 4. The umbrella condition form is a central view for reporting issues: it lets users describe the state of an umbrella, attach a photo and submit the report, while the app takes care of saving the draft locally and sending it later if connectivity fails. The rental detail view presents the full context of a specific rental, including start station, end station, timestamps and duration, and it is able to show previously loaded data even when offline.
+- **Umbrella Condition Form**
+  - View to report the state of an umbrella (description + optional photo).
+  - Drafts (text and image reference) are stored locally so the user does not lose progress if connectivity fails.
+  - When the network is available, pending reports are sent in the background.
 
-The account management view consolidates changes to profile information and the delete-account flow into a single, structured place that respects the hard-online policy for sensitive operations. The help and FAQ chatbot view exposes a conversational support interface that benefits from our multithreading and caching decisions, keeping responses fluid. The main menu was redesigned to tie together all of these areas, giving direct access to profile, history, help and Terms & Conditions. Finally, the dedicated Terms & Conditions view exposes the legal text in a scrollable format and integrates with local storage so the app can remember whether the user has accepted the latest version.
+- **Rental Detail View**
+  - Shows full rental information: start station, end station, timestamps, duration and cost.
+  - Uses cached data so previously loaded rentals can be inspected offline.
+  - Designed to integrate with the eventual connectivity and caching strategies.
+
+- **Account Management View**
+  - Central place to edit profile information and trigger the delete-account flow.
+  - Enforces the hard-online policy for sensitive operations (updates and deletion require connectivity).
+  - Provides clearer feedback around account-related changes.
+
+- **Help / FAQ / Chatbot View**
+  - Conversational interface for common questions and basic guidance about the app.
+  - Response generation runs off the main isolate as part of the multithreading strategy.
+  - Can reuse cached FAQ content to reduce network usage and improve response time.
+
+- **Menu View**
+  - Redesigned main entry point that links to profile, rental history, chatbot/help and Terms & Conditions.
+  - Simplifies navigation by grouping the most relevant actions in one place.
+  - Acts as the gateway to most of the features implemented in this sprint.
+
+- **Terms & Conditions View**
+  - Dedicated screen that displays the full text of the Terms & Conditions in a scrollable format.
+  - Stores the user’s acceptance in local storage (e.g., SharedPreferences) to avoid asking repeatedly.
+  - Can be used to enforce that users accept the latest version before accessing certain features.
 
 ---
 
