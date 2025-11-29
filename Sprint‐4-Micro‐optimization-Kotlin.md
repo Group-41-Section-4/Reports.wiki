@@ -14,16 +14,13 @@ For each area we describe:
 
 ## 0. size reduce of assets.
 
-### Juan diego
-
 Before optimisation:
 
-![image](path/to/map_before.png)
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/b95ebf5a-64ab-42f7-951f-11e6743632bf" />
 
 After optimisation:
 
-![image](path/to/map_after.png)
-
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/a31470b4-dc48-496f-8f83-809a4f303e61" />
 
 ## 1. Chat scenario (chat screen and backend calls)
 
@@ -50,15 +47,13 @@ After optimisation:
 
 > **Screenshot placeholders**
 
-### Juan diego
 
 Before optimisation (Chat – main thread under load):
 
-![Chat – before optimisation](path/to/chat_before.png)
-
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/20c35ca1-816f-4fca-ae21-a2dd5f518eb8" />
 After optimisation:
 
-![Chat – after optimisation](path/to/chat_after.png)
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/d8c137c4-7d73-44a1-ab1b-c3b6186c909c" />
 
 ---
 
@@ -276,24 +271,22 @@ OkHttpClient.Builder()
 * No specific numeric impact expected; mainly a maintainability optimisation.
 
 ---
-### Juan diego
 
 Before optimisation:
 
-![Map & stations – before optimisation](path/to/map_before.png)
-
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/576a28a0-f844-46dc-8ee0-75cac5d7961a" />
 After optimisation:
 
-![Map & stations – after optimisation](path/to/map_after.png)
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/d8179614-2a0f-41d8-9172-0ec7acceeeae" />
 
 
 Before optimisation:
 
-![Weather worker – before optimisation](path/to/weather_before.png)
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/9a10173d-1144-4257-a4cb-8484c0270cc9" />
 
 After optimisation:
 
-![Weather worker – after optimisation](path/to/weather_after.png)
+<img width="791" height="517" alt="image" src="https://github.com/user-attachments/assets/6fcf4439-fe31-411b-b69a-f008c9a321fb" />
 
 ---
 
