@@ -36,6 +36,67 @@ At the station level, we added support for retrieving station images from the ba
 
 We also improved support and navigation. A help chatbot was added as a lightweight FAQ assistant whose processing runs off the main isolate to avoid UI freezes. The main menu was redesigned to provide central access to profile, history, the chatbot and the new Terms & Conditions screen, making the information architecture more coherent. Finally, we created a dedicated T&C view where users can read the terms in full and whose acceptance is stored locally, so the app can remember that the user already agreed without asking repeatedly.
 
+### Sprint 2 – Core MVP
+
+- **Authentication**
+  - Email + password login (BLoC), logout, secure token storage.
+- **Weather Card**
+  - OpenWeather integration with a short-TTL cache and day/night theming.
+- **Stations Map**
+  - Station list fetch from the backend and basic availability markers.
+- **NFC / QR Scaffold**
+  - Initial read flow for station tags (rental scaffold).
+- **Global Theming & ES Localization**
+  - Common color + typography system and Spanish localization.
+- **Chatbot: Sombri-Ya**
+  - Embedded FAQ / help assistant for common questions.
+- **Pedometer**
+  - Step counter service exposed in the profile area.
+
+---
+
+### Sprint 3 – Eventual Connectivity, Storage & Caching
+
+- **Forgot / Reset Password with Deep Links**
+  - End-to-end flow to request a reset, open the app via deep link, and set a new password.
+- **Connectivity Behaviors by Feature**
+  - Network guards and user feedback for:
+    - Home map (station list and availability).
+    - NFC rent / return flow.
+    - Notifications panel.
+- **Payment Methods LRU (Capacity 5)**
+  - Local cache that keeps the most recently used payment method at the top of the list.
+- **Local DB for Rental History**
+  - Rental history stored locally for instant reads, with background synchronization against the backend when connectivity is available.
+
+---
+
+### Sprint 4 – Advanced UX, Offline Reports & Micro-optimizations
+
+- **Profile & Account Enhancements**
+  - Profile page showing total rentals, step count, user email and profile picture.
+  - Consistent profile header reused in Menu and Manage Account screens.
+
+- **Rental History Detail**
+  - New rental-detail screen with richer information (start/end time, start/end station, duration, distance, status).
+  - Backend support extended to expose both `start_station` and `end_station` in the export / detail APIs.
+
+- **Integrated Damage Report (Rental-Format)**
+  - Report form attached to a specific rental from the history.
+  - Rating, optional description and photo upload.
+  - Offline-first pipeline: reports are queued locally (SharedPreferences + repository queue) and flushed when connectivity is restored.
+
+- **Station Image & Report Image Caching**
+  - Station entity extended with `image_url`.
+  - Station images loaded via `flutter_cache_manager` and reused across map cards / detail views.
+  - Same caching strategy applied to damage-report images to avoid unnecessary network fetches.
+
+- **Legal & Settings UX**
+  - **Terms and Conditions** screen accessible from the Menu.
+  - Acceptance persisted with SharedPreferences so the app remembers that the user has already accepted.
+
+- **Internal Micro-optimizations**
+  - Use of cached data (stations, rentals, images) to reduce CPU work and network calls during interaction and navigation.
 ---
 
 ## b) Business Questions (BQs)
@@ -57,6 +118,33 @@ BQ3 (type 4) explores at what times the application is used the most, helping us
 To design our micro-optimizations, we first used the profiling tools on the existing implementation, before any changes. In this baseline run we saw that image-heavy views, especially those showing station images, had noticeable rendering delays; the new rental history detail view triggered nested widget rebuilds; and the report form became sluggish when handling large images because compression and file operations were happening on the main isolate. CPU usage also spiked when parsing larger backend responses and when processing chatbot messages that required more logic.
 
 Based on those profiling results, we implemented a set of targeted micro-optimizations and then ran the profiler again to validate their impact. We reduced unnecessary widget rebuilds by tightening our use of `BlocBuilder` and splitting parts of the UI into smaller, more focused widgets. We deferred and memoized expensive operations where repeated work was detected, offloaded image compression to a separate isolate and applied lazy-loading patterns so that station images are only loaded when actually needed. We replaced blocking file reads with asynchronous versions and added simple debouncing to avoid multiple consecutive calls to the same station endpoints. In the second profiling run we observed that station images loaded much faster, navigation between views produced smoother frame times, chatbot interactions remained responsive even during heavy use, and the report form stayed usable even with large attached images. This completes the required cycle of “profile–optimize–profile again” for this sprint.
+
+### Profiling comparison (before vs. after micro-optimizations)
+
+We ran performance profiling in two stages. First, we used **Android Studio Profiler** in *profile* mode (`flutter run --profile`) to capture CPU, GPU and memory behaviour while performing critical flows such as login and starting a rental. Afterwards, we used **Flutter DevTools** to inspect the same runs in more detail (CPU flame charts, Dart/Flutter library breakdown and FPS timelines).
+
+Across both rounds, the CPU flame charts show a very similar pattern: short blue samples spread across the timeline, with a denser cluster during navigation and rent/login actions. Most of the time is still spent inside the Flutter frame pipeline (`_drawFrame`, `SchedulerBinding.handleDrawFrame`, `WidgetsBinding.drawFrame`, `BuildOwner.buildScope`, `PipelineOwner.flushPaint` and painting methods). On the Dart side, the hot path continues to be the microtask loop (`_startMicrotaskLoop`, `_microtaskLoop`) and futures completing JSON / map work and callbacks. There is no new, isolated long-running function dominating the profile.
+
+The FPS chart with the Impeller engine also maintains the same behaviour as before: a group of red bars (jank) appears around the moment of heavy UI transitions (e.g., navigating into the rental flow), while the rest of the timeline is composed of blue bars at or near 60 FPS. Memory usage remains stable across the session and does not show a continuous upward trend, which suggests the absence of evident leaks during normal interaction.
+
+In summary, the “before vs. after” profiling confirms that performance issues are localized to short spikes during navigation and screen updates, and that there is no new bottleneck introduced by recent changes. The app is mostly bound by normal Flutter rendering and asynchronous work on the main isolate rather than by a single pathological function.
+
+### Micro-optimization strategy: dead code and unused assets
+
+Given that the profiler did not reveal a single dominant hotspot, our main micro-optimization during this sprint was **reducing binary bloat** rather than aggressively refactoring runtime logic. We relied on the **APK size analysis** (Android Studio / `apk-code-size-analysis` in DevTools) to understand where our 42 MB release build was being spent: native libraries (`arm64-v8a`, `x86_64`, `armeabi-v7a`), Flutter/Dart code, third-party packages and the `assets/` + `res/` trees.
+
+From this analysis, we focused on:
+
+- **Removing dead code paths** that were no longer reachable after design changes (e.g., experimental flows that had been replaced, old widgets that were not part of the final navigation graph, or legacy helpers kept only for debugging).
+- **Deleting unused assets** (icons, images and other resources that were not referenced from the current UI), which directly reduces the `flutter_assets` and `res/` sections of the APK.
+- **Cleaning up configuration and glue code** around features that the team decided not to ship in this release, to avoid keeping dormant logic that still needs to be compiled and linked.
+
+These changes do not drastically alter the CPU flame charts, but they have two important effects for the app:
+
+1. **Smaller APK / install size**, which improves the perceived quality of the app for users with limited storage and reduces download time.
+2. **Potentially faster startup and asset loading**, because the runtime has fewer assets to index and less bytecode to load and JIT/AOT-map.
+
+Overall, our micro-optimization work in this sprint was oriented towards making Sombri-Ya leaner by eliminating code and assets that did not contribute to the current feature set, rather than chasing micro-optimizations inside the core Flutter rendering pipeline.
 
 ---
 
